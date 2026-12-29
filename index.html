@@ -220,16 +220,28 @@
     .res-val.amber { color: #FBBF24; }
     .res-val.green { color: #34D399; }
 
-    .reward-strip {
-      background: rgba(16,185,129,0.1); border: 1px solid rgba(52,211,153,0.3);
-      border-radius: 14px; padding: 14px 16px; margin-bottom: 16px;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
-      font-size: 13px; color: #E2E8F0;
+    /* New Reward Showcase Card with Uploaded Image */
+    .reward-showcase {
+      background: linear-gradient(135deg, rgba(16,185,129,0.16), rgba(234,179,8,0.12));
+      border: 1.5px solid rgba(52,211,153,0.45);
+      border-radius: 16px; padding: 14px; margin-bottom: 16px;
+      display: grid; grid-template-columns: 126px 1fr; gap: 14px; align-items: center;
     }
+    @media (max-width: 540px) { .reward-showcase { grid-template-columns: 1fr; text-align: center; } }
+    .reward-showcase img {
+      width: 100%; height: 94px; object-fit: cover; border-radius: 10px;
+      border: 1px solid rgba(250,204,21,0.5);
+    }
+    .rw-head-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+    @media (max-width: 540px) { .rw-head-row { justify-content: center; } }
     .rw-tag { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 6px; margin-left: 6px; background: rgba(59,130,246,0.22); color: #93C5FD; }
     .rw-tag.util { background: rgba(251,191,36,0.2); color: #FDE68A; }
-    .rw-amt { font-size: 20px; font-weight: 800; color: #34D399; }
-    .net-cost-line { font-size: 12px; color: #FDE68A; font-weight: 700; margin-top: 4px; display: block; }
+    .rw-amt { font-size: 22px; font-weight: 800; color: #34D399; }
+    .rw-explain { font-size: 12px; color: #CBD5E1; line-height: 1.4; }
+    .net-cost-line {
+      display: inline-block; margin-top: 6px; background: rgba(250,204,21,0.18);
+      color: #FDE047; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800;
+    }
 
     .calc-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .calc-wa { flex: 1.5; min-width: 180px; text-align: center; background: #10B981; color: #fff; padding: 13px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 700; }
@@ -500,14 +512,22 @@
         </div>
       </div>
 
-      <div class="reward-strip">
+      <!-- New Reward Showcase Card with Uploaded Image -->
+      <div class="reward-showcase">
+        <img src="rewards-banner.jpeg" alt="Earn Credit Card Reward Points">
         <div>
-          <strong id="rw-title">Est. Cashback / Rewards (Grocery — 2.5%):</strong>
-          <span id="rw-tag" class="rw-tag">Non-Utility</span><br>
-          <span id="rw-desc" style="font-size:12px; color:#94A3B8;">Reward Points / Cashback eligible (varies by bank card)</span>
+          <div class="rw-head-row">
+            <div>
+              <strong id="rw-title" style="color:#fff; font-size:13.5px;">Est. Bank Cashback / Rewards (Grocery — 2.5%)</strong>
+              <span id="rw-tag" class="rw-tag">Non-Utility</span>
+            </div>
+            <div class="rw-amt" id="res-rewards">~₹500</div>
+          </div>
+          <div class="rw-explain" id="rw-desc">
+            Credited directly by your card's bank on eligible swipes (varies by bank & card terms).
+          </div>
           <span id="net-cost-pill" class="net-cost-line">Effective Net Cost: ~₹750 (~1.50% approx.)</span>
         </div>
-        <div class="rw-amt" id="res-rewards">~₹500</div>
       </div>
 
       <div class="calc-actions">
@@ -657,11 +677,11 @@
     let currentLang = 'en';
 
     const CAT_RATES = {
-      'Travel':     { pct: 2.0, tag: 'Utility / Non-Utility', isUtil: false, rewardRate: 0.01,  desc: 'Reward Points / Miles eligible (varies by bank)' },
-      'Grocery':    { pct: 2.5, tag: 'Non-Utility',           isUtil: false, rewardRate: 0.01,  desc: 'Reward Points / Cashback eligible (varies by bank)' },
-      'E-Commerce': { pct: 3.0, tag: 'Non-Utility',           isUtil: false, rewardRate: 0.01,  desc: 'Cashback & Rewards eligible (varies by bank)' },
-      'Business':   { pct: 3.0, tag: 'Non-Utility',           isUtil: false, rewardRate: 0.008, desc: 'Rewards & easy credit flow (varies by bank)' },
-      'Education':  { pct: 2.0, tag: 'Utility',               isUtil: true,  rewardRate: 0,     desc: 'Utility MCC — limited or no card rewards' }
+      'Travel':     { pct: 2.0, tag: 'Utility / Non-Utility', isUtil: false, rewardRate: 0.01,  desc: 'Credited directly by your bank (miles / rewards vary by card).' },
+      'Grocery':    { pct: 2.5, tag: 'Non-Utility',           isUtil: false, rewardRate: 0.01,  desc: 'Credited directly by your bank on eligible swipes (varies by card).' },
+      'E-Commerce': { pct: 3.0, tag: 'Non-Utility',           isUtil: false, rewardRate: 0.01,  desc: 'Cashback & rewards credited by your bank (varies by card).' },
+      'Business':   { pct: 3.0, tag: 'Non-Utility',           isUtil: false, rewardRate: 0.008, desc: 'Rewards & easy credit flow (varies by bank & card terms).' },
+      'Education':  { pct: 2.0, tag: 'Utility',               isUtil: true,  rewardRate: 0,     desc: 'Utility MCC — limited or no card rewards depending on your bank.' }
     };
 
     function scrollToId(id) {
@@ -718,12 +738,12 @@
       let pct, meta, labelTitle;
       if (cardType === 'RuPay QR') {
         pct = 1.5;
-        meta = { tag: 'Non-Utility', isUtil: false, rewardRate: 0.01, desc: 'Common RuPay QR rate (1.50%) • Rewards vary by bank card' };
-        labelTitle = 'Est. Cashback / Rewards (RuPay QR):';
+        meta = { tag: 'Non-Utility', isUtil: false, rewardRate: 0.01, desc: 'Common RuPay QR rate (1.50%) • Rewards credited by your bank.' };
+        labelTitle = 'Est. Bank Cashback / Rewards (RuPay QR)';
       } else {
         meta = CAT_RATES[cat] || CAT_RATES['Grocery'];
         pct = meta.pct;
-        labelTitle = `Est. Cashback / Rewards (${cat} — ${pct}%):`;
+        labelTitle = `Est. Bank Cashback / Rewards (${cat} — ${pct}%)`;
       }
 
       const serviceFee = Math.round(amt * pct / 100);
