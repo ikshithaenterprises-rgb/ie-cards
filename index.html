@@ -4,387 +4,612 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>IKSHITHA ENTERPRISES | IE Cards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --navy: #0B1120;
+      --slate: #1E293B;
+      --blue: #1D4ED8;
+      --red: #DC2626;
+      --green: #059669;
+      --bg: #FFFFFF;
+      --surface: #F8FAFC;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --muted: #64748B;
+    }
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
-    html { scroll-behavior: smooth; background: #ffffff; }
-    body { background: #ffffff; color: #111827; line-height: 1.5; width: 100%; }
+    html { scroll-behavior: smooth; background: var(--bg); }
+    body {
+      background:
+        radial-gradient(600px circle at 85% 5%, rgba(29,78,216,0.06), transparent 60%),
+        radial-gradient(500px circle at 10% 12%, rgba(220,38,38,0.04), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 76px; /* Space for mobile bottom dock */
+    }
+    @media (min-width: 768px) { body { padding-bottom: 0; } }
 
-    /* Top Strip */
+    /* Top Live Bar */
     .top-bar {
-      background: #0f172a; border-bottom: 2px solid #dc2626; color: #f8fafc;
-      text-align: center; padding: 10px 16px; font-size: 13px; font-weight: 600;
+      background: var(--navy); color: #E2E8F0;
+      padding: 8px 20px; font-size: 12.5px; font-weight: 500;
       display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap;
     }
-    .live-status { display: inline-flex; align-items: center; gap: 8px; }
-    .status-dot-container { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 12px; height: 12px; }
-    .status-dot { width: 9px; height: 9px; background: #22c55e; border-radius: 50%; position: relative; z-index: 2; }
-    .status-pulse { position: absolute; width: 100%; height: 100%; background: #22c55e; border-radius: 50%; animation: pulse-ring 1.8s infinite; z-index: 1; opacity: 0.8; }
-    @keyframes pulse-ring { 0% { transform: scale(0.8); opacity: 0.9; } 70% { transform: scale(2.4); opacity: 0; } 100% { transform: scale(2.6); opacity: 0; } }
-    .top-bar a.top-call { background: rgba(220,38,38,0.2); border: 1px solid #ef4444; color: #fecaca; text-decoration: none; font-weight: 700; padding: 4px 12px; border-radius: 6px; }
+    .live-pill { display: inline-flex; align-items: center; gap: 8px; }
+    .pulse-dot { width: 8px; height: 8px; background: #22C55E; border-radius: 50%; box-shadow: 0 0 0 0 rgba(34,197,94,0.7); animation: pulse 2s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.7); } 70% { box-shadow: 0 0 0 8px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
+    .top-call { color: #FCA5A5; text-decoration: none; font-weight: 700; }
 
-    /* Navbar */
+    /* Clean Glass Navbar */
     .navbar {
-      display: flex; justify-content: space-between; align-items: center; padding: 14px 24px;
-      background: #ffffff; border-bottom: 1px solid #f1f5f9; position: sticky; top: 0; z-index: 1000;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03); flex-wrap: wrap; gap: 10px;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 24px; max-width: 1180px; margin: 0 auto;
+      background: rgba(255,255,255,0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(226,232,240,0.8);
+      position: sticky; top: 0; z-index: 1000;
     }
-    .brand-title { font-size: 20px; font-weight: 900; letter-spacing: 0.5px; color: #0f172a; text-transform: uppercase; line-height: 1.1; }
-    .brand-tagline { font-size: 10px; color: #dc2626; letter-spacing: 1.5px; display: block; font-weight: 700; margin-top: 2px; }
-    .nav-links { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .nav-btn-link { background: none; border: none; color: #4b5563; font-size: 14px; font-weight: 600; cursor: pointer; }
-    .nav-btn-link:hover { color: #dc2626; }
-    .lang-btn { background: #0f172a; color: #fff; border: none; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .offer-blink-btn { background: #16a34a; color: #fff !important; font-size: 13px; font-weight: 800; padding: 8px 14px; border-radius: 20px; border: none; cursor: pointer; animation: green-glow 1.5s infinite alternate; }
-    @keyframes green-glow { 0% { box-shadow: 0 0 5px #22c55e; } 100% { box-shadow: 0 0 16px #16a34a; } }
-    .call-btn { background: #dc2626; color: #fff !important; padding: 8px 16px; border-radius: 7px; font-weight: 700; text-decoration: none; font-size: 13px; }
-    .nav-wa-btn { background: #16a34a; color: #fff !important; padding: 8px 16px; border-radius: 7px; font-weight: 700; text-decoration: none; font-size: 13px; }
+    .brand-wrap { cursor: pointer; }
+    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; color: var(--navy); line-height: 1.1; display: block; }
+    .brand-sub { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; color: var(--red); text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 18px; }
+    .nav-link { background: none; border: none; color: #475569; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: color 0.15s; }
+    .nav-link:hover { color: var(--blue); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .lang-btn {
+      background: var(--surface); color: var(--navy); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .nav-cta {
+      background: var(--navy); color: #fff; text-decoration: none;
+      padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600;
+    }
+    @media (max-width: 820px) { .nav-links { display: none; } }
 
-    /* Hero */
-    .hero-section { padding: 40px 24px 25px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
-    .hero-content { flex: 1.2; min-width: 280px; }
-    .badge { background: #fef2f2; color: #dc2626; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; display: inline-block; margin-bottom: 14px; border: 1px solid #fee2e2; }
-    .hero-content h1 { font-size: 38px; font-weight: 900; line-height: 1.15; margin-bottom: 14px; color: #0f172a; }
-    .hero-content p { color: #4b5563; font-size: 15.5px; margin-bottom: 22px; max-width: 540px; }
-    .hero-btn-group { display: flex; flex-wrap: wrap; gap: 12px; }
-    .hero-btn { background: #dc2626; color: #fff; padding: 13px 26px; border-radius: 8px; font-size: 15px; font-weight: 700; text-decoration: none; }
-    .hero-wa-btn { background: #16a34a; color: #fff; padding: 13px 26px; border-radius: 8px; font-size: 15px; font-weight: 700; text-decoration: none; }
-    .hero-graphic { flex: 0.8; min-width: 260px; text-align: center; }
+    /* Hero Section with 3D Floating Fintech Card */
+    .hero {
+      max-width: 1120px; margin: 0 auto; padding: 48px 24px 36px;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center;
+    }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; padding: 32px 20px 24px; gap: 28px; text-align: left; }
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      color: var(--slate); margin-bottom: 18px;
+    }
+    .hero-eyebrow span.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 48px); font-weight: 800; line-height: 1.1;
+      letter-spacing: -1.2px; color: var(--navy); margin-bottom: 16px;
+    }
+    .hero h1 .accent { color: var(--blue); }
+    .hero p { font-size: 16px; color: var(--muted); max-width: 500px; margin-bottom: 26px; font-weight: 400; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-primary {
+      background: var(--blue); color: #fff; padding: 13px 24px; border-radius: 10px;
+      font-size: 14.5px; font-weight: 700; text-decoration: none;
+      box-shadow: 0 8px 20px rgba(29,78,216,0.22); transition: transform 0.15s;
+    }
+    .btn-secondary {
+      background: #fff; color: var(--navy); border: 1px solid #CBD5E1;
+      padding: 13px 22px; border-radius: 10px; font-size: 14.5px; font-weight: 700;
+      text-decoration: none; transition: border-color 0.15s;
+    }
+    .btn-wa {
+      background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0;
+      padding: 13px 20px; border-radius: 10px; font-size: 14.5px; font-weight: 700;
+      text-decoration: none;
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
 
-    /* Cards Strip */
-    .cards-strip-container { padding: 0 24px 20px; }
-    .cards-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 14px 18px; border-radius: 12px; }
-    .strip-label { font-size: 13px; font-weight: 800; color: #0f172a; text-transform: uppercase; }
-    .card-badge { padding: 5px 12px; border-radius: 6px; font-weight: 800; font-size: 12.5px; }
-    .badge-rupay { background: #fff0eb; color: #f95700; border: 1.5px solid #f95700; }
-    .badge-visa { background: #ebf3ff; color: #1a1f71; border: 1.5px solid #1a1f71; }
-    .badge-master { background: #fff4eb; color: #eb001b; border: 1.5px solid #eb001b; }
-    .badge-pos { background: #ecfdf5; color: #059669; border: 1.5px solid #059669; }
+    /* 3D Glassmorphic Credit Card Showcase */
+    .card-stage {
+      position: relative; height: 250px; display: flex; align-items: center; justify-content: center;
+    }
+    .card-glow {
+      position: absolute; width: 280px; height: 180px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(29,78,216,0.28), rgba(220,38,38,0.16), transparent 70%);
+      filter: blur(28px);
+    }
+    .fintech-card-back {
+      position: absolute; width: 310px; max-width: 90%; height: 190px; border-radius: 20px;
+      background: linear-gradient(135deg, #1E293B, #0F172A);
+      border: 1px solid rgba(255,255,255,0.12);
+      transform: translate(18px, -18px) rotate(6deg);
+      box-shadow: 0 24px 48px rgba(11,17,32,0.25);
+    }
+    .fintech-card-front {
+      position: relative; width: 320px; max-width: 92%; height: 198px; border-radius: 20px;
+      padding: 22px; color: #fff;
+      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 58%, #991B1B 100%);
+      border: 1px solid rgba(255,255,255,0.22);
+      box-shadow: 0 28px 60px rgba(11,17,32,0.32);
+      display: flex; flex-direction: column; justify-content: space-between;
+      transform: rotate(-3deg);
+      animation: floatCard 5s ease-in-out infinite;
+    }
+    @keyframes floatCard {
+      0%, 100% { transform: rotate(-3deg) translateY(0px); }
+      50% { transform: rotate(-2deg) translateY(-8px); }
+    }
+    .fc-top { display: flex; justify-content: space-between; align-items: center; }
+    .fc-brand { font-size: 13px; font-weight: 800; letter-spacing: 1px; opacity: 0.95; }
+    .fc-chip { width: 38px; height: 28px; border-radius: 6px; background: linear-gradient(135deg, #FDE047, #CA8A04); border: 1px solid rgba(255,255,255,0.35); }
+    .fc-mid { font-size: 16px; font-weight: 600; letter-spacing: 2.5px; color: rgba(255,255,255,0.88); }
+    .fc-bot { display: flex; justify-content: space-between; align-items: flex-end; }
+    .fc-meta { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7; }
+    .fc-val { font-size: 13px; font-weight: 700; }
+    .fc-badge { background: rgba(255,255,255,0.16); backdrop-filter: blur(8px); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
 
-    /* Live Cash-Out Calculator */
-    .calc-section { padding: 10px 24px 30px; }
+    /* Minimal Stats Row (Bento Fintech) */
+    .stats-row {
+      max-width: 1120px; margin: 0 auto 28px; padding: 0 24px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    }
+    @media (max-width: 820px) { .stats-row { grid-template-columns: repeat(2, 1fr); padding: 0 20px; } }
+    .stat-card {
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px 18px; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .stat-card:hover { border-color: #CBD5E1; box-shadow: 0 10px 24px rgba(15,23,42,0.05); }
+    .stat-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin-bottom: 6px; }
+    .stat-val { font-size: 26px; font-weight: 800; color: var(--navy); letter-spacing: -0.5px; line-height: 1.1; }
+    .stat-val.blue { color: var(--blue); }
+    .stat-val.red { color: var(--red); }
+    .stat-val.green { color: var(--green); }
+    .stat-sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+    /* Subtle Process Line */
+    .process-wrap { max-width: 900px; margin: 0 auto 28px; padding: 0 20px; }
+    .process-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 18px; font-size: 13px; font-weight: 700; color: var(--slate);
+    }
+    .p-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--navy); color: #fff; font-size: 11px; font-weight: 800; margin-right: 6px;
+    }
+    .p-sep { color: #94A3B8; }
+
+    /* Fintech Calculator Section */
+    .calc-section { max-width: 860px; margin: 0 auto 36px; padding: 0 20px; }
     .calc-card {
-      max-width: 760px; margin: 0 auto; background: #0f172a; color: #fff; border-radius: 20px;
-      padding: 28px 24px; border: 2px solid #38bdf8; box-shadow: 0 12px 32px rgba(15,23,42,0.2);
+      background: var(--navy); color: #fff; border-radius: 24px; padding: 32px 26px;
+      border: 1px solid #1E293B; box-shadow: 0 24px 50px rgba(11,17,32,0.18);
     }
-    .calc-card h2 { font-size: 24px; font-weight: 900; text-align: center; margin-bottom: 4px; }
-    .calc-card .sub { text-align: center; font-size: 13px; color: #94a3b8; margin-bottom: 20px; }
-    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
-    @media (max-width: 600px) { .calc-grid { grid-template-columns: 1fr; } }
-    .calc-label { display: block; font-size: 12px; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
+    .calc-head { text-align: center; margin-bottom: 24px; }
+    .calc-head h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.4px; margin-bottom: 8px; }
+    .fee-pill {
+      display: inline-block; background: rgba(16,185,129,0.14); color: #34D399;
+      border: 1px solid rgba(52,211,153,0.35); padding: 5px 14px;
+      border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    }
+    .calc-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    @media (max-width: 720px) { .calc-grid-3 { grid-template-columns: 1fr; } }
+    .calc-label { display: block; font-size: 12px; font-weight: 600; color: #94A3B8; margin-bottom: 6px; }
     .calc-input, .calc-select {
-      width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #334155;
-      background: #1e293b; color: #fff; font-size: 16px; font-weight: 700;
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid #334155; background: #1E293B; color: #fff;
+      font-size: 15px; font-weight: 700; outline: none;
     }
-    .calc-range { width: 100%; margin-top: 8px; accent-color: #22c55e; }
+    .calc-input:focus, .calc-select:focus { border-color: #60A5FA; }
+    .calc-select:disabled { opacity: 0.55; cursor: not-allowed; }
+    .calc-range { width: 100%; margin-top: 8px; accent-color: #3B82F6; }
+
+    .quick-amt-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 12px 0 20px; }
+    .q-btn {
+      background: #1E293B; color: #CBD5E1; border: 1px solid #334155;
+      padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .q-btn:hover, .q-btn.hi { background: rgba(59,130,246,0.18); border-color: #60A5FA; color: #93C5FD; }
+
     .calc-result {
-      background: #1e293b; border-radius: 14px; padding: 18px; display: grid;
-      grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; margin-bottom: 16px;
+      background: #111827; border: 1px solid #1F2937; border-radius: 16px;
+      padding: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      text-align: center; margin-bottom: 14px;
     }
-    @media (max-width: 500px) { .calc-result { grid-template-columns: 1fr; } }
-    .res-label { font-size: 11px; color: #94a3b8; text-transform: uppercase; font-weight: 700; }
-    .res-val { font-size: 20px; font-weight: 900; margin-top: 2px; }
-    .res-green { color: #4ade80; }
-    .res-amber { color: #fbbf24; }
-    .calc-reset-btn {
-      display: block; width: 100%; text-align: center; background: #334155; color: #f8fafc;
-      padding: 12px; border-radius: 10px; border: 1px solid #475569; font-size: 14px; font-weight: 800; cursor: pointer;
+    @media (max-width: 520px) { .calc-result { grid-template-columns: 1fr; } }
+    .res-lbl { font-size: 11px; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.6px; font-weight: 700; }
+    .res-val { font-size: 22px; font-weight: 800; margin-top: 4px; }
+    .res-val.amber { color: #FBBF24; }
+    .res-val.green { color: #34D399; }
+
+    .reward-strip {
+      background: rgba(16,185,129,0.1); border: 1px solid rgba(52,211,153,0.3);
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      font-size: 13px; color: #E2E8F0;
     }
-    .calc-reset-btn:hover { background: #dc2626; border-color: #dc2626; }
+    .rw-tag { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 6px; margin-left: 6px; background: rgba(59,130,246,0.22); color: #93C5FD; }
+    .rw-tag.util { background: rgba(251,191,36,0.2); color: #FDE68A; }
+    .rw-amt { font-size: 20px; font-weight: 800; color: #34D399; }
+    .net-cost-line { font-size: 12px; color: #FDE68A; font-weight: 700; margin-top: 4px; display: block; }
 
-    /* Highlights */
-    .highlights-strip { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 0 24px 30px; }
-    .highlight-card { flex: 1; min-width: 230px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 22px 18px; border-radius: 12px; }
-    .highlight-card h3 { font-size: 12.5px; color: #64748b; text-transform: uppercase; margin-bottom: 6px; font-weight: 700; }
-    .highlight-card .main-val { font-size: 25px; font-weight: 900; color: #0f172a; }
-    .highlight-card p { color: #64748b; font-size: 13px; }
-    .highlight-card.rate-card { background: #fff5f5; border: 1.5px solid #fecaca; }
-    .rate-card .main-val { font-size: 30px; color: #dc2626; }
-    .rate-card p { color: #991b1b; font-weight: 600; }
+    .calc-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .calc-wa { flex: 1.5; min-width: 180px; text-align: center; background: #10B981; color: #fff; padding: 13px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 700; }
+    .calc-reset { flex: 0.7; min-width: 110px; background: #1E293B; color: #CBD5E1; border: 1px solid #334155; padding: 13px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; }
 
-    /* Services & Swipe Categories */
-    .section-title { text-align: center; padding: 15px 20px 10px; }
-    .section-title h2 { font-size: 28px; font-weight: 900; color: #0f172a; }
-    .section-title p { color: #64748b; font-size: 14.5px; margin-top: 4px; }
-    .services-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; padding: 12px 24px 25px; }
-    .service-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px 14px; width: 180px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.04); }
-    .service-box h4 { font-size: 14.5px; font-weight: 800; color: #0f172a; margin-top: 6px; }
-    .cat-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 14px 18px; min-width: 155px; text-align: center; font-weight: 800; font-size: 14px; color: #0f172a; }
-
-    /* Offer Banner */
-    .banner-section-wrapper { padding: 10px 24px 45px; }
-    .promo-banner-container {
-      width: 100%; border-radius: 16px; border: 2px solid #dc2626;
-      background: linear-gradient(135deg, #090e1a 0%, #0f172a 45%, #7f1d1d 100%);
-      color: #fff; text-align: center; padding: 36px 20px;
+    /* Categories & Services */
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 20px; padding: 0 20px; }
+    .sec-head h2 { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; color: var(--navy); }
+    .sec-head p { font-size: 14px; color: var(--muted); margin-top: 4px; }
+    .grid-wrap { max-width: 1060px; margin: 0 auto 38px; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .cat-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px 16px;
+      text-align: center;
     }
-    .banner-pills-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 14px; }
-    .pill-item { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); color: #fbbf24; font-size: 12px; font-weight: 800; padding: 6px 12px; border-radius: 20px; }
-    .promo-banner-container h3 { font-size: 30px; font-weight: 900; margin-bottom: 10px; }
-    .promo-banner-container p { font-size: 15px; color: #cbd5e1; max-width: 620px; margin: 0 auto 22px; }
-    .banner-action-btn { display: inline-flex; align-items: center; gap: 8px; background: #16a34a; color: #fff !important; padding: 13px 28px; border-radius: 8px; font-size: 15px; font-weight: 800; text-decoration: none; }
+    .cat-card .c-name { font-size: 15px; font-weight: 800; color: var(--navy); }
+    .cat-card .c-rate { font-size: 20px; font-weight: 800; color: var(--blue); margin: 4px 0 2px; }
+    .cat-card .c-type { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+
+    /* Enquiry Card */
+    .enq-wrap { max-width: 820px; margin: 0 auto 44px; padding: 0 20px; }
+    .trust-bar {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;
+      font-size: 12.5px; font-weight: 700; color: #065F46; margin-bottom: 14px;
+    }
+    .enq-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 28px 24px;
+    }
+    .enq-card h2 { font-size: 22px; font-weight: 800; text-align: center; color: var(--navy); margin-bottom: 4px; }
+    .enq-card .sub { text-align: center; font-size: 13.5px; color: var(--muted); margin-bottom: 20px; }
+    .enq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 600px) { .enq-grid { grid-template-columns: 1fr; } }
+    .enq-label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 6px; }
+    .enq-input, .enq-select {
+      width: 100%; padding: 12px; border: 1px solid #CBD5E1; border-radius: 10px;
+      font-size: 14.5px; background: #fff; color: var(--navy); font-weight: 500;
+    }
+    .enq-btn {
+      width: 100%; margin-top: 16px; background: var(--navy); color: #fff; border: none;
+      padding: 14px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    .enq-btn:hover { background: var(--blue); }
+    .enq-status { margin-top: 12px; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: 700; text-align: center; display: none; }
+    .enq-ok { background: #DCFCE7; color: #166534; display: block; }
+    .enq-err { background: #FEE2E2; color: #991B1B; display: block; }
 
     /* Footer */
-    footer { background: #090e1a; color: #f8fafc; padding: 38px 24px 20px; border-top: 3px solid #dc2626; }
-    .footer-content-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px; }
-    .footer-brand { flex: 1.3; min-width: 260px; }
-    .footer-brand h4 { font-size: 20px; font-weight: 900; }
-    .tagline { color: #fbbf24; font-size: 11px; font-weight: 800; letter-spacing: 1.4px; display: block; margin: 4px 0 10px; }
-    .footer-brand p { color: #cbd5e1; font-size: 13.5px; max-width: 360px; }
-    .social-icons-group { display: flex; gap: 10px; margin-top: 14px; }
-    .social-btn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 8px; color: #fff; text-decoration: none; }
-    .social-btn svg { width: 18px; height: 18px; fill: #fff; }
-    .social-btn.instagram { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); }
-    .social-btn.facebook { background: #1877f2; }
-    .social-btn.whatsapp { background: #25d366; }
-    .social-btn.maps { background: #ea4335; }
-    .contact-card-box { background: #111a2e; border: 1px solid #1e293b; border-radius: 12px; padding: 20px; flex: 1.5; min-width: 270px; }
-    .contact-card-box h4 { font-size: 16px; font-weight: 800; margin-bottom: 10px; }
-    .contact-row { margin-bottom: 6px; font-size: 13.5px; color: #cbd5e1; }
-    .contact-row a { color: #38bdf8; text-decoration: none; font-weight: 700; }
-    .working-hours-strip { background: #0b1324; padding: 6px 10px; border-radius: 6px; display: inline-block; margin: 6px 0 10px; font-size: 12.5px; }
-    .working-hours-strip strong { color: #fbbf24; }
-    .footer-support-btn { display: inline-block; background: #16a34a; color: #fff !important; padding: 9px 16px; border-radius: 8px; font-size: 13.5px; font-weight: 800; text-decoration: none; margin-bottom: 10px; }
-    .address-section { border-top: 1px solid #1e293b; padding-top: 10px; font-size: 13px; color: #cbd5e1; }
-    .footer-bottom-bar { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #1e293b; padding-top: 14px; margin-top: 18px; flex-wrap: wrap; gap: 10px; }
-    .copyright-text { font-size: 12px; color: #64748b; }
+    footer { background: var(--navy); color: #E2E8F0; padding: 40px 24px 24px; border-top: 3px solid var(--red); }
+    .f-wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px; }
+    .f-brand h4 { font-size: 18px; font-weight: 800; color: #fff; }
+    .f-brand .tag { font-size: 11px; color: #FBBF24; font-weight: 700; letter-spacing: 1px; display: block; margin: 4px 0 10px; }
+    .f-brand p { font-size: 13px; color: #94A3B8; max-width: 340px; }
+    .f-box { background: #111827; border: 1px solid #1E293B; border-radius: 14px; padding: 20px; min-width: 270px; font-size: 13.5px; }
+    .f-box a { color: #60A5FA; text-decoration: none; font-weight: 600; }
+    .f-bot { max-width: 1120px; margin: 24px auto 0; padding-top: 14px; border-top: 1px solid #1E293B; font-size: 12px; color: #64748B; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
-    /* Floating AI Quick Help (English Only) */
+    /* Mobile App Bottom Sticky Dock */
+    .mobile-dock {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 1500;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border); padding: 10px 14px;
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;
+    }
+    .dock-btn {
+      text-align: center; padding: 10px 6px; border-radius: 10px; font-size: 12.5px;
+      font-weight: 700; text-decoration: none; color: var(--navy); background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .dock-btn.wa { background: #059669; color: #fff; border-color: #059669; }
+    .dock-btn.call { background: var(--navy); color: #fff; border-color: var(--navy); }
+    @media (min-width: 768px) { .mobile-dock { display: none; } }
+
+    /* Quick Help Chat */
     .chat-fab {
-      position: fixed; bottom: 20px; right: 20px; z-index: 2000;
-      background: #0f172a; color: #fff; border: 2px solid #22c55e;
-      padding: 12px 18px; border-radius: 30px; font-weight: 800; font-size: 13.5px;
-      cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      position: fixed; bottom: 80px; right: 16px; z-index: 2000;
+      background: var(--navy); color: #fff; border: 1px solid #334155;
+      padding: 10px 16px; border-radius: 999px; font-weight: 700; font-size: 13px;
+      cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
     }
+    @media (min-width: 768px) { .chat-fab { bottom: 20px; right: 20px; } }
     .chat-box {
-      position: fixed; bottom: 75px; right: 20px; width: 310px; max-width: 92vw;
-      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 16px;
-      box-shadow: 0 16px 40px rgba(0,0,0,0.25); z-index: 2001; display: none; overflow: hidden;
+      position: fixed; bottom: 130px; right: 16px; width: 300px; max-width: 92vw;
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2); z-index: 2001; display: none; overflow: hidden;
     }
-    .chat-header { background: #0f172a; color: #fff; padding: 12px 16px; font-weight: 800; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
-    .chat-body { padding: 12px; max-height: 290px; overflow-y: auto; font-size: 13px; background: #f8fafc; }
-    .chat-msg { background: #e2e8f0; padding: 8px 12px; border-radius: 10px; margin-bottom: 8px; color: #0f172a; }
-    .chat-q-btn { display: block; width: 100%; text-align: left; background: #fff; border: 1px solid #cbd5e1; padding: 8px 10px; border-radius: 8px; margin-bottom: 6px; font-size: 12px; font-weight: 700; color: #1e3a8a; cursor: pointer; }
-    .chat-q-btn:hover { background: #ebf3ff; }
+    @media (min-width: 768px) { .chat-box { bottom: 72px; right: 20px; } }
+    .chat-head { background: var(--navy); color: #fff; padding: 12px 16px; font-weight: 700; font-size: 13.5px; display: flex; justify-content: space-between; }
+    .chat-body { padding: 12px; max-height: 270px; overflow-y: auto; font-size: 12.5px; background: var(--surface); }
+    .chat-msg { background: #E2E8F0; padding: 8px 12px; border-radius: 10px; margin-bottom: 8px; color: var(--navy); }
+    .chat-q { display: block; width: 100%; text-align: left; background: #fff; border: 1px solid #CBD5E1; padding: 8px 10px; border-radius: 8px; margin-bottom: 6px; font-size: 12px; font-weight: 600; color: var(--blue); cursor: pointer; }
   </style>
 </head>
 <body>
 
-  <!-- Top Bar -->
+  <!-- Top Live Bar -->
   <div class="top-bar">
-    <div class="live-status">
-      <span class="status-dot-container"><span class="status-pulse"></span><span class="status-dot"></span></span>
-      <span data-en="POS Swipe Machine & Instant QR Scanner Available Across Chennai" data-ta="சென்னை முழுவதும் POS ஸ்வைப் மெஷின் & Instant QR ஸ்கேனர் வசதி">POS Swipe Machine & Instant QR Scanner Available Across Chennai</span>
-    </div>
-    <a href="tel:+919514152354" class="top-call">📞 +91 9514152354</a>
+    <span class="live-pill"><span class="pulse-dot"></span> <span data-en="Live POS Swipe & RuPay QR Across Chennai" data-ta="சென்னை முழுவதும் POS ஸ்வைப் & RuPay QR வசதி">Live POS Swipe & RuPay QR Across Chennai</span></span>
+    <a href="tel:+919514152354" class="top-call">+91 9514152354</a>
   </div>
 
   <!-- Navbar -->
   <nav class="navbar">
-    <div onclick="scrollToId('sec-home')" style="cursor:pointer;">
+    <div class="brand-wrap" onclick="scrollToId('sec-home')">
       <span class="brand-title">IKSHITHA ENTERPRISES</span>
-      <span class="brand-tagline">IE Cards • All Credit Cards Cash Out & Bill Payments</span>
+      <span class="brand-sub">IE Cards • Cash Out & Bill Pay</span>
     </div>
     <div class="nav-links">
-      <button class="nav-btn-link" onclick="scrollToId('sec-calc')" data-en="Calculator" data-ta="கால்குலேட்டர்">Calculator</button>
-      <button class="nav-btn-link" onclick="scrollToId('sec-categories')" data-en="Categories" data-ta="கேட்டகிரிகள்">Categories</button>
-      <button class="nav-btn-link" onclick="scrollToId('sec-services')" data-en="Services" data-ta="சேவைகள்">Services</button>
-      <button class="offer-blink-btn" onclick="scrollToId('sec-offers')" data-en="🔥 Today's Offer" data-ta="🔥 இன்றைய சலுகை">🔥 Today's Offer</button>
+      <button class="nav-link" onclick="scrollToId('sec-calc')" data-en="Calculator" data-ta="கால்குலேட்டர்">Calculator</button>
+      <button class="nav-link" onclick="scrollToId('sec-rates')" data-en="Rates" data-ta="கட்டணங்கள்">Rates</button>
+      <button class="nav-link" onclick="scrollToId('sec-enquiry')" data-en="Enquiry" data-ta="என்குயரி">Enquiry</button>
+      <button class="nav-link" onclick="scrollToId('sec-contact')" data-en="Contact" data-ta="தொடர்புக்கு">Contact</button>
+    </div>
+    <div class="nav-actions">
       <button class="lang-btn" onclick="toggleLang()" id="lang-toggle">தமிழ்</button>
-      <a href="tel:+919514152354" class="call-btn" data-en="Call Now" data-ta="அழைக்க">Call Now</a>
-      <a href="https://wa.me/919514152354?text=Hello%20Ikshitha%20Enterprises%20(IE%20Cards),%20I%20need%20instant%20cash%20against%20my%20credit%20card." target="_blank" class="nav-wa-btn">WhatsApp</a>
+      <a href="tel:+919514152354" class="nav-cta" data-en="Call Now" data-ta="அழைக்க">Call Now</a>
     </div>
   </nav>
 
-  <!-- Hero -->
-  <section class="hero-section" id="sec-home">
-    <div class="hero-content">
-      <div class="badge" data-en="IE Cards • Instant Liquidity Solutions" data-ta="IE Cards • உடனடி பணத் தீர்வுகள்">IE Cards • Instant Liquidity Solutions</div>
-      <h1 data-en="Spot Cash Against All Credit Cards" data-ta="அனைத்து கிரெடிட் கார்டுகளுக்கும் உடனடி பணம்">Spot Cash Against All Credit Cards</h1>
-      <p data-en="Swipe your Credit Card via latest POS Machine or QR Scanner and get instant bank transfer with complete transparency." data-ta="உங்கள் கிரெடிட் கார்டை POS மெஷின் அல்லது QR ஸ்கேனர் மூலம் ஸ்வைப் செய்து, உங்கள் வங்கி கணக்கிற்கு உடனடியாகப் பணத்தைப் பெறுங்கள்.">Swipe your Credit Card via latest POS Machine or QR Scanner and get instant bank transfer with complete transparency.</p>
-      <div class="hero-btn-group">
-        <a href="#sec-calc" class="hero-btn" data-en="Calculate Charges" data-ta="சார்ஜ் கணக்கிடு">Calculate Charges</a>
-        <a href="https://wa.me/919514152354?text=Hello%20IE%20Cards,%20I%20need%20instant%20cash." target="_blank" class="hero-wa-btn">WhatsApp Us</a>
+  <!-- Hero with 3D Floating Fintech Card -->
+  <section class="hero" id="sec-home">
+    <div>
+      <div class="hero-eyebrow"><span class="dot"></span> <span data-en="500+ Happy Customers • Kattupakkam, Chennai" data-ta="500+ திருப்தியான வாடிக்கையாளர்கள் • காட்டுப்பாக்கம், சென்னை">500+ Happy Customers • Kattupakkam, Chennai</span></div>
+      <h1><span data-en="Instant Cash Against" data-ta="உடனடி பணம் —">Instant Cash Against</span> <span class="accent" data-en="Credit Cards" data-ta="கிரெடிட் கார்டுகள்">Credit Cards</span></h1>
+      <p data-en="Transparent charges, instant bank settlement, and doorstep POS & RuPay QR support across Chennai." data-ta="வெளிப்படையான கட்டணங்கள், உடனடி வங்கி பரிமாற்றம், மற்றும் சென்னை முழுவதும் நேரில் POS & RuPay QR சேவை.">Transparent charges, instant bank settlement, and doorstep POS & RuPay QR support across Chennai.</p>
+      <div class="hero-btns">
+        <a href="#sec-calc" class="btn-primary" data-en="Calculate Charges" data-ta="சார்ஜ் கணக்கிடு">Calculate Charges</a>
+        <a href="#sec-enquiry" class="btn-secondary" data-en="Request Callback" data-ta="என்குயரி அனுப்ப">Request Callback</a>
+        <a href="https://wa.me/919514152354?text=Hello%20IE%20Cards,%20I%20need%20instant%20cash." target="_blank" class="btn-wa">WhatsApp</a>
       </div>
     </div>
-    <div class="hero-graphic">
-      <svg width="260" height="200" viewBox="0 0 280 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="50" y="25" width="130" height="175" rx="16" fill="#0F172A" stroke="#334155" stroke-width="2"/>
-        <rect x="65" y="40" width="100" height="48" rx="6" fill="#1E293B" />
-        <rect x="75" y="52" width="80" height="8" rx="4" fill="#22C55E" />
-        <rect x="75" y="66" width="55" height="6" rx="3" fill="#38BDF8" />
-        <circle cx="78" cy="108" r="5" fill="#475569" /><circle cx="102" cy="108" r="5" fill="#475569" /><circle cx="126" cy="108" r="5" fill="#475569" />
-        <circle cx="78" cy="126" r="5" fill="#475569" /><circle cx="102" cy="126" r="5" fill="#475569" /><circle cx="126" cy="126" r="5" fill="#475569" />
-        <circle cx="78" cy="144" r="5" fill="#22C55E" /><circle cx="102" cy="144" r="5" fill="#475569" /><circle cx="126" cy="144" r="5" fill="#DC2626" />
-        <rect x="110" y="45" width="150" height="92" rx="10" fill="#1E3A8A" stroke="#3B82F6" stroke-width="1.5" transform="rotate(-10 110 45)"/>
-        <rect x="120" y="70" width="22" height="18" rx="3" fill="#FACC15" transform="rotate(-10 120 70)"/>
-        <circle cx="215" cy="85" r="11" fill="#DC2626" /><circle cx="230" cy="82" r="11" fill="#F59E0B" fill-opacity="0.85" />
-        <rect x="160" y="130" width="55" height="55" rx="8" fill="#FFFFFF" stroke="#DC2626" stroke-width="2"/>
-        <rect x="168" y="138" width="14" height="14" fill="#0F172A"/><rect x="193" y="138" width="14" height="14" fill="#0F172A"/><rect x="168" y="163" width="14" height="14" fill="#0F172A"/>
-      </svg>
+
+    <div class="card-stage">
+      <div class="card-glow"></div>
+      <div class="fintech-card-back"></div>
+      <div class="fintech-card-front">
+        <div class="fc-top">
+          <span class="fc-brand">IE CARDS</span>
+          <span class="fc-badge">RuPay • VISA • MC</span>
+        </div>
+        <div class="fc-chip"></div>
+        <div class="fc-mid">•••• &nbsp;•••• &nbsp;•••• &nbsp;2026</div>
+        <div class="fc-bot">
+          <div>
+            <div class="fc-meta">Settlement</div>
+            <div class="fc-val">Instant Bank Transfer</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="fc-meta">Starts at</div>
+            <div class="fc-val">1.50%</div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Supported Strip -->
-  <div class="cards-strip-container">
-    <div class="cards-strip">
-      <span class="strip-label" data-en="Supported Methods:" data-ta="ஏற்கப்படும் முறைகள்:">Supported Methods:</span>
-      <span class="card-badge badge-rupay">💳 RuPay Card</span>
-      <span class="card-badge badge-visa">VISA</span>
-      <span class="card-badge badge-master">Mastercard</span>
-      <span class="card-badge badge-pos">📠 POS Machine</span>
-      <span class="card-badge" style="background:#f1f5f9;color:#0f172a;border:1.5px solid #cbd5e1;">📱 GPay / RuPay QR</span>
+  <!-- Minimal Fintech Stats Row -->
+  <section class="stats-row">
+    <div class="stat-card">
+      <div class="stat-label" data-en="Settlement" data-ta="பணம் வரும் நேரம்">Settlement</div>
+      <div class="stat-val blue">Instant</div>
+      <div class="stat-sub" data-en="Direct bank transfer" data-ta="நேரடி வங்கி பரிமாற்றம்">Direct bank transfer</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label" data-en="RuPay QR Rate" data-ta="RuPay QR கட்டணம்">RuPay QR Rate</div>
+      <div class="stat-val red">1.50%</div>
+      <div class="stat-sub" data-en="Flat common rate" data-ta="நிலையான கட்டணம்">Flat common rate</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label" data-en="Transfer Fee" data-ta="டிரான்ஸ்பர் ஃபீ">Transfer Fee</div>
+      <div class="stat-val green">₹0</div>
+      <div class="stat-sub" data-en="On ₹50,000 & above" data-ta="₹50,000 & அதற்கு மேல்">On ₹50,000 & above</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label" data-en="Trusted By" data-ta="வாடிக்கையாளர்கள்">Trusted By</div>
+      <div class="stat-val">500+</div>
+      <div class="stat-sub" data-en="Happy customers" data-ta="திருப்தியான வாடிக்கையாளர்கள்">Happy customers</div>
+    </div>
+  </section>
+
+  <!-- 3-Step Flow -->
+  <div class="process-wrap">
+    <div class="process-bar">
+      <span><span class="p-num">1</span><span data-en="Card / RuPay QR Swipe" data-ta="கார்டு / RuPay QR ஸ்வைப்">Card / RuPay QR Swipe</span></span>
+      <span class="p-sep">→</span>
+      <span><span class="p-num">2</span><span data-en="Instant Verification" data-ta="உடனடி உறுதி">Instant Verification</span></span>
+      <span class="p-sep">→</span>
+      <span><span class="p-num">3</span><span data-en="Bank Cash Credit" data-ta="வங்கியில் உடனடி பணம்">Bank Cash Credit</span></span>
     </div>
   </div>
 
-  <!-- LIVE CASH-OUT CALCULATOR (With Reset / Clear Button) -->
+  <!-- Live Cash-Out Calculator -->
   <section class="calc-section" id="sec-calc">
     <div class="calc-card">
-      <h2 data-en="Live Cash-Out Calculator" data-ta="நேரடி கேஷ்-அவுட் கால்குலேட்டர்">Live Cash-Out Calculator</h2>
-      <p class="sub" data-en="₹50,000 & above: Zero Transfer Fee! (Below ₹50,000: ₹20 transfer fee)" data-ta="₹50,000 மற்றும் அதற்கு மேல்: டிரான்ஸ்பர் ஃபீ இலவசம்! (₹50,000-க்குக் கீழ்: ₹20)">₹50,000 & above: Zero Transfer Fee! (Below ₹50,000: ₹20 transfer fee)</p>
-      <div class="calc-grid">
+      <div class="calc-head">
+        <h2 data-en="Live Cash-Out Calculator" data-ta="நேரடி கேஷ்-அவுட் கால்குலேட்டர்">Live Cash-Out Calculator</h2>
+        <span class="fee-pill" data-en="₹50,000 & above: FREE Transfer Fee (Below ₹50k: ₹20)" data-ta="₹50,000 & மேல்: டிரான்ஸ்பர் ஃபீ இலவசம் (கீழ்: ₹20)">₹50,000 & above: FREE Transfer Fee (Below ₹50k: ₹20)</span>
+      </div>
+
+      <div class="calc-grid-3">
         <div>
-          <label class="calc-label" data-en="Enter Amount (₹)" data-ta="தொகை (₹)">Enter Amount (₹)</label>
-          <input type="number" id="calc-amt" class="calc-input" value="25000" min="0" max="500000" oninput="updateCalc()">
-          <input type="range" id="calc-range" class="calc-range" min="0" max="200000" step="1000" value="25000" oninput="syncRange()">
+          <label class="calc-label" data-en="Amount (₹)" data-ta="தொகை (₹)">Amount (₹)</label>
+          <input type="number" id="calc-amt" class="calc-input" value="50000" min="0" max="500000" oninput="updateCalc()">
+          <input type="range" id="calc-range" class="calc-range" min="0" max="200000" step="1000" value="50000" oninput="syncRange()">
         </div>
         <div>
-          <label class="calc-label" data-en="Select Card / QR Type" data-ta="கார்டு / QR வகை">Select Card / QR Type</label>
-          <select id="calc-type" class="calc-select" onchange="updateCalc()">
-            <option value="1.80">Visa / Mastercard (1.80%)</option>
-            <option value="1.70">RuPay Card (1.70%)</option>
-            <option value="1.50">RuPay QR / GPay (1.50%)</option>
+          <label class="calc-label" data-en="Card / QR Type" data-ta="கார்டு / QR வகை">Card / QR Type</label>
+          <select id="calc-type" class="calc-select" onchange="onCardTypeChange()">
+            <option value="Visa / Mastercard">Visa / Mastercard</option>
+            <option value="RuPay Card">RuPay Card</option>
+            <option value="RuPay QR">RuPay QR (1.50%)</option>
+          </select>
+        </div>
+        <div>
+          <label class="calc-label" data-en="Category" data-ta="கேட்டகிரி">Category</label>
+          <select id="calc-cat" class="calc-select" onchange="updateCalc()">
+            <option value="Travel">Travel (Util / Non-Util) — 2%</option>
+            <option value="Grocery" selected>Grocery (Non-Utility) — 2.5%</option>
+            <option value="E-Commerce">E-Commerce (Non-Utility) — 3%</option>
+            <option value="Business">Business (Non-Utility) — 3%</option>
+            <option value="Education">Education (Utility) — 2%</option>
           </select>
         </div>
       </div>
+
+      <div class="quick-amt-row">
+        <button type="button" class="q-btn" onclick="setAmt(10000)">₹10,000</button>
+        <button type="button" class="q-btn" onclick="setAmt(25000)">₹25,000</button>
+        <button type="button" class="q-btn hi" onclick="setAmt(50000)">₹50,000 (FREE Fee)</button>
+        <button type="button" class="q-btn hi" onclick="setAmt(100000)">₹1,00,000</button>
+      </div>
+
       <div class="calc-result">
         <div>
-          <div class="res-label" data-en="Service Charge" data-ta="சேவை கட்டணம்">Service Charge</div>
-          <div class="res-val res-amber" id="res-fee">₹450</div>
+          <div class="res-lbl" data-en="Service Charge" data-ta="சேவை கட்டணம்">Service Charge</div>
+          <div class="res-val amber" id="res-fee">₹1,250</div>
         </div>
         <div>
-          <div class="res-label" data-en="Transfer Fee" data-ta="டிரான்ஸ்பர் ஃபீ">Transfer Fee</div>
-          <div class="res-val" id="res-trfee">₹20</div>
+          <div class="res-lbl" data-en="Transfer Fee" data-ta="டிரான்ஸ்பர் ஃபீ">Transfer Fee</div>
+          <div class="res-val green" id="res-trfee">FREE (₹0)</div>
         </div>
         <div>
-          <div class="res-label" data-en="You Receive" data-ta="நீங்கள் பெறும் தொகை">You Receive</div>
-          <div class="res-val res-green" id="res-net">₹24,530</div>
+          <div class="res-lbl" data-en="You Receive" data-ta="நீங்கள் பெறும் தொகை">You Receive</div>
+          <div class="res-val green" id="res-net">₹48,750</div>
         </div>
       </div>
-      <button type="button" onclick="resetCalc()" class="calc-reset-btn" data-en="🔄 Reset / Clear Calculator" data-ta="🔄 ரீசெட் / கிளியர் செய்யவும்">🔄 Reset / Clear Calculator</button>
-    </div>
-  </section>
 
-  <!-- Supported Swipe Categories -->
-  <section class="section-title" id="sec-categories">
-    <h2 data-en="Card Payment Swipe Categories" data-ta="ஸ்வைப் கேட்டகிரிகள்">Card Payment Swipe Categories</h2>
-    <p data-en="We support all major categories for credit card payments & swiping" data-ta="அனைத்து முக்கிய கேட்டகிரிகளிலும் கிரெடிட் கார்டு ஸ்வைப் & பேமெண்ட்">We support all major categories for credit card payments & swiping</p>
-  </section>
-  <div class="services-grid">
-    <div class="cat-box" data-en="✈️ Travel" data-ta="✈️ டிராவல்">✈️ Travel</div>
-    <div class="cat-box" data-en="🛒 Grocery" data-ta="🛒 கிரோசரி">🛒 Grocery</div>
-    <div class="cat-box" data-en="🛍️ E-Commerce" data-ta="🛍️ ஈ-காமர்ஸ்">🛍️ E-Commerce</div>
-    <div class="cat-box" data-en="💼 Business" data-ta="💼 பிசினஸ்">💼 Business</div>
-    <div class="cat-box" data-en="🎓 Education" data-ta="🎓 எஜுகேஷன்">🎓 Education</div>
-  </div>
-
-  <!-- Highlights -->
-  <section class="highlights-strip">
-    <div class="highlight-card">
-      <h3 data-en="Settlement Speed" data-ta="பணம் வரும் நேரம்">Settlement Speed</h3>
-      <div class="main-val">Instant</div>
-      <p data-en="Instant transfer directly to your bank account" data-ta="உங்கள் வங்கி கணக்கிற்கு உடனடி பரிமாற்றம்">Instant transfer directly to your bank account</p>
-    </div>
-    <div class="highlight-card rate-card">
-      <h3 style="color:#dc2626;" data-en="Lowest Processing Fee" data-ta="குறைந்த கட்டணம்">Lowest Processing Fee</h3>
-      <div class="main-val">1.5% – 1.7%</div>
-      <p data-en="Very Low Charges for QR & Cards" data-ta="QR மற்றும் கார்டுகளுக்கு மிகக் குறைந்த கட்டணம்">Very Low Charges for QR & Cards</p>
-    </div>
-    <div class="highlight-card">
-      <h3 data-en="Device Support" data-ta="கருவி ஆதரவு">Device Support</h3>
-      <div class="main-val">POS & QR</div>
-      <p data-en="Doorstep swipe machine & online QR assistance" data-ta="நேரில் ஸ்வைப் மெஷின் & ஆன்லைன் QR உதவி">Doorstep swipe machine & online QR assistance</p>
-    </div>
-  </section>
-
-  <!-- Services -->
-  <section class="section-title" id="sec-services">
-    <h2 data-en="Our Core Services" data-ta="எங்கள் முக்கிய சேவைகள்">Our Core Services</h2>
-    <p data-en="IE Cards — Professional online, QR code & POS swipe machine cash solutions" data-ta="IE Cards — ஆன்லைன், QR மற்றும் POS ஸ்வைப் மெஷின் சேவைகள்">IE Cards — Professional online, QR code & POS swipe machine cash solutions</p>
-  </section>
-  <div class="services-grid">
-    <div class="service-box"><h4 data-en="POS Machine Swipe" data-ta="POS மெஷின் ஸ்வைப்">POS Machine Swipe</h4></div>
-    <div class="service-box"><h4 data-en="RuPay & GPay QR" data-ta="RuPay & GPay QR">RuPay & GPay QR</h4></div>
-    <div class="service-box"><h4 data-en="Online Cash" data-ta="ஆன்லைன் கேஷ்">Online Cash</h4></div>
-    <div class="service-box"><h4 data-en="Bill Payments" data-ta="பில் பேமெண்ட்">Bill Payments</h4></div>
-    <div class="service-box"><h4 data-en="Rent Payments" data-ta="வாடகை பேமெண்ட்">Rent Payments</h4></div>
-  </div>
-
-  <!-- Offer Banner -->
-  <div class="banner-section-wrapper" id="sec-offers">
-    <div class="promo-banner-container">
-      <div class="banner-pills-row">
-        <span class="pill-item">💳 RuPay & QR Accepted</span>
-        <span class="pill-item">📠 POS Swipe Machines</span>
-        <span class="pill-item">⚡ Instant Settlement</span>
+      <div class="reward-strip">
+        <div>
+          <strong id="rw-title">Est. Cashback / Rewards (Grocery — 2.5%):</strong>
+          <span id="rw-tag" class="rw-tag">Non-Utility</span><br>
+          <span id="rw-desc" style="font-size:12px; color:#94A3B8;">Reward Points / Cashback eligible (varies by bank card)</span>
+          <span id="net-cost-pill" class="net-cost-line">Effective Net Cost: ~₹750 (~1.50% approx.)</span>
+        </div>
+        <div class="rw-amt" id="res-rewards">~₹500</div>
       </div>
-      <h3 data-en="Today's Special Swipe Offer" data-ta="இன்றைய சிறப்பு ஸ்வைப் சலுகை">Today's Special Swipe Offer</h3>
-      <p data-en="Get Instant Cash Against Your Credit Card at Very Low Percentage across Chennai. Doorstep POS machine facility and online assistance available 24x7!" data-ta="சென்னை முழுவதும் மிகக் குறைந்த கட்டணத்தில் உங்கள் கிரெடிட் கார்டிற்கு உடனடி பணம் பெறுங்கள்!">Get Instant Cash Against Your Credit Card at Very Low Percentage across Chennai. Doorstep POS machine facility and online assistance available 24x7!</p>
-      <a href="https://wa.me/919514152354?text=Hello%20IE%20Cards,%20I%20want%20to%20know%20Today's%20Swipe%20Offer." target="_blank" class="banner-action-btn">💬 Check Today's Rate on WhatsApp</a>
+
+      <div class="calc-actions">
+        <a id="calc-wa-btn" href="https://wa.me/919514152354" target="_blank" class="calc-wa" data-en="Get Cash on WhatsApp" data-ta="WhatsApp-ல் உடனே பெறுங்கள்">Get Cash on WhatsApp</a>
+        <button type="button" onclick="resetCalc()" class="calc-reset" data-en="Reset" data-ta="ரீசெட்">Reset</button>
+      </div>
     </div>
-  </div>
+  </section>
+
+  <!-- Category Rates -->
+  <section id="sec-rates">
+    <div class="sec-head">
+      <h2 data-en="Transparent Category Rates" data-ta="வெளிப்படையான கேட்டகிரி கட்டணங்கள்">Transparent Category Rates</h2>
+      <p data-en="Applies to Visa, Mastercard & RuPay Card. RuPay QR is a flat 1.50% common rate." data-ta="Visa, Mastercard & RuPay கார்டுகளுக்கு. RuPay QR பொதுக் கட்டணம் 1.50%.">Applies to Visa, Mastercard & RuPay Card. RuPay QR is a flat 1.50% common rate.</p>
+    </div>
+    <div class="grid-wrap">
+      <div class="cat-card"><div class="c-name">Travel</div><div class="c-rate">2%</div><div class="c-type">Utility / Non-Utility</div></div>
+      <div class="cat-card"><div class="c-name">Grocery</div><div class="c-rate">2.5%</div><div class="c-type">Non-Utility • Rewards</div></div>
+      <div class="cat-card"><div class="c-name">E-Commerce</div><div class="c-rate">3%</div><div class="c-type">Non-Utility • Cashback</div></div>
+      <div class="cat-card"><div class="c-name">Business</div><div class="c-rate">3%</div><div class="c-type">Non-Utility • Easy Flow</div></div>
+      <div class="cat-card"><div class="c-name">Education</div><div class="c-rate">2%</div><div class="c-type">Utility MCC</div></div>
+    </div>
+  </section>
+
+  <!-- Simplified Enquiry Form (No Category) -->
+  <section class="enq-wrap" id="sec-enquiry">
+    <div class="trust-bar">
+      <span data-en="✓ No OTP / CVV Sharing" data-ta="✓ OTP / CVV பகிரத் தேவையில்லை">✓ No OTP / CVV Sharing</span>
+      <span data-en="✓ Instant Bank Transfer" data-ta="✓ உடனடி வங்கி பரிமாற்றம்">✓ Instant Bank Transfer</span>
+      <span data-en="✓ Transparent Receipts" data-ta="✓ வெளிப்படையான ரசீது">✓ Transparent Receipts</span>
+    </div>
+    <div class="enq-card">
+      <h2 data-en="Request Instant Callback" data-ta="உடனடி கால்பேக் / என்குயரி">Request Instant Callback</h2>
+      <p class="sub" data-en="Share your basic details — our team will call you right back." data-ta="உங்கள் விவரங்களை அனுப்பவும் — எங்கள் குழு உடனே தொடர்பு கொள்ளும்.">Share your basic details — our team will call you right back.</p>
+      <form id="enquiryForm" onsubmit="submitEnquiry(event)">
+        <div class="enq-grid">
+          <div>
+            <label class="enq-label" data-en="Your Name" data-ta="உங்கள் பெயர்">Your Name</label>
+            <input type="text" id="enqName" class="enq-input" required placeholder="Enter your name">
+          </div>
+          <div>
+            <label class="enq-label" data-en="Mobile Number" data-ta="மொபைல் எண்">Mobile Number</label>
+            <input type="tel" id="enqPhone" class="enq-input" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number">
+          </div>
+          <div>
+            <label class="enq-label" data-en="Required Amount (₹)" data-ta="தேவையான தொகை (₹)">Required Amount (₹)</label>
+            <input type="number" id="enqAmount" class="enq-input" required placeholder="e.g. 50000">
+          </div>
+          <div>
+            <label class="enq-label" data-en="Card / QR Type" data-ta="கார்டு / QR வகை">Card / QR Type</label>
+            <select id="enqCard" class="enq-select">
+              <option value="Visa / Mastercard">Visa / Mastercard</option>
+              <option value="RuPay Card">RuPay Card</option>
+              <option value="RuPay QR">RuPay QR</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" id="enqSubmitBtn" class="enq-btn" data-en="Submit Enquiry" data-ta="என்குயரி அனுப்பவும்">Submit Enquiry</button>
+        <div id="enqStatus" class="enq-status"></div>
+      </form>
+    </div>
+  </section>
 
   <!-- Footer -->
   <footer id="sec-contact">
-    <div class="footer-content-wrap">
-      <div class="footer-brand">
+    <div class="f-wrap">
+      <div class="f-brand">
         <h4>IKSHITHA ENTERPRISES</h4>
-        <span class="tagline">IE Cards • ALL CREDIT CARDS CASH OUT & BILL PAYMENTS</span>
-        <p>Fast, secure, and transparent credit card spot cash withdrawal services across Chennai with instant bank settlement.</p>
-        <div class="social-icons-group">
-          <a href="https://instagram.com/YOUR_INSTAGRAM_LINK_HERE" target="_blank" class="social-btn instagram" title="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
-          <a href="https://facebook.com/YOUR_FACEBOOK_LINK_HERE" target="_blank" class="social-btn facebook" title="Facebook"><svg viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.5 5H18V0h-3.808C10.597 0 9 1.583 9 4.615V8z"/></svg></a>
-          <a href="https://wa.me/919514152354" target="_blank" class="social-btn whatsapp" title="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12.031 2C6.495 2 2 6.484 2 12.019c0 1.97.57 3.805 1.558 5.353L2 22l4.804-1.52c1.478.887 3.208 1.406 5.066 1.406 5.535 0 10.03-4.484 10.03-10.019C21.9 6.484 17.566 2 12.031 2zm5.727 14.195c-.24.673-1.396 1.285-1.922 1.344-.509.056-1.135.083-3.32-.82-2.34-1.02-3.83-3.415-3.945-3.57-.116-.156-.95-1.266-.95-2.416 0-1.15.602-1.714.815-1.946.213-.232.463-.29.618-.29.155 0 .31.002.444.01.143.01.333-.055.52.395.195.467.665 1.62.723 1.737.058.116.096.252.02.407-.078.155-.116.252-.232.387-.116.136-.245.303-.35.407-.117.116-.24.242-.103.475.136.233.606 1 .1.298 1.615 2.053.86 1.056 1.584 1.382 1.817 1.498.232.116.368.097.504-.058.136-.155.58-.678.736-.91.155-.233.31-.194.524-.116.213.078 1.357.64 1.59.756.232.116.387.175.445.272.058.097.058.562-.182 1.235z"/></svg></a>
-          <a href="https://maps.google.com/?q=Amman+Nagar+Kattupakkam+Chennai" target="_blank" class="social-btn maps" title="Google Maps"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></a>
-        </div>
+        <span class="tag">IE CARDS • CREDIT CARD CASH OUT & BILL PAYMENTS</span>
+        <p>Fast, secure, and transparent credit card cash-out services across Chennai with instant bank settlement.</p>
       </div>
-      <div class="contact-card-box">
-        <h4>Direct Contact</h4>
-        <div class="contact-row"><strong>📞 Contact:</strong> <a href="tel:+919514152354">+91 9514152354</a></div>
-        <div class="contact-row"><strong>✉️ Email:</strong> <a href="mailto:ikshithaenterpises@gmail.com">ikshithaenterpises@gmail.com</a></div>
-        <div class="working-hours-strip">⏰ Hours: <strong>9:00 AM – 9:00 PM</strong> (Mon – Sun)</div><br>
-        <a href="https://wa.me/919514152354" target="_blank" class="footer-support-btn">🟢 24x7 Available: WhatsApp</a>
-        <div class="address-section"><strong>📍 Office Address:</strong><br>IKSHITHA ENTERPRISES<br>Amman Nagar, Kattupakkam (Landmark: Near AVL School), Chennai – 600056</div>
+      <div class="f-box">
+        <div><strong>Phone:</strong> <a href="tel:+919514152354">+91 9514152354</a></div>
+        <div style="margin-top:4px;"><strong>Email:</strong> <a href="mailto:ikshithaenterpises@gmail.com">ikshithaenterpises@gmail.com</a></div>
+        <div style="margin-top:4px;"><strong>Hours:</strong> 9:00 AM – 9:00 PM (Mon – Sun)</div>
+        <div style="margin-top:8px; color:#CBD5E1;"><strong>Address:</strong> Kattupakkam, Chennai – 600056</div>
       </div>
     </div>
-    <div class="footer-bottom-bar">
-      <div class="copyright-text">&copy; 2026 Ikshitha Enterprises (IE Cards). All Rights Reserved.</div>
+    <div class="f-bot">
+      <span>&copy; 2026 Ikshitha Enterprises (IE Cards). All Rights Reserved.</span>
+      <a href="https://maps.google.com/?q=Kattupakkam+Chennai" target="_blank" style="color:#94A3B8; text-decoration:none;">View on Google Maps</a>
     </div>
   </footer>
 
-  <!-- Floating AI Quick Help (English Only) -->
-  <button class="chat-fab" onclick="toggleChat()">💬 Quick Help</button>
+  <!-- Mobile App Bottom Sticky Dock -->
+  <div class="mobile-dock">
+    <a href="tel:+919514152354" class="dock-btn call">Call</a>
+    <a href="https://wa.me/919514152354?text=Hello%20IE%20Cards,%20I%20need%20instant%20cash." target="_blank" class="dock-btn wa">WhatsApp</a>
+    <a href="#sec-calc" class="dock-btn">Calculator</a>
+  </div>
+
+  <!-- Quick Help Chat -->
+  <button class="chat-fab" onclick="toggleChat()">Quick Help</button>
   <div class="chat-box" id="chat-box">
-    <div class="chat-header">
-      <span>IE Cards Quick Help</span>
-      <button onclick="toggleChat()" style="background:none;border:none;color:#fff;font-size:16px;cursor:pointer;">✕</button>
+    <div class="chat-head">
+      <span>IE Cards Help</span>
+      <button onclick="toggleChat()" style="background:none;border:none;color:#fff;font-size:15px;cursor:pointer;">✕</button>
     </div>
     <div class="chat-body" id="chat-body">
-      <div class="chat-msg">Hi! Select a question below for an instant answer:</div>
-      <button class="chat-q-btn" onclick="botReply('time')">⚡ How fast is the settlement?</button>
-      <button class="chat-q-btn" onclick="botReply('qr')">📱 Are RuPay QR & GPay accepted?</button>
-      <button class="chat-q-btn" onclick="botReply('cat')">💼 Which swipe categories are supported?</button>
-      <button class="chat-q-btn" onclick="botReply('fee')">💰 What is the transfer fee?</button>
-      <button class="chat-q-btn" onclick="botReply('wa')">📞 Contact / WhatsApp Support</button>
+      <div class="chat-msg">Hi! Choose a topic for an instant answer:</div>
+      <button class="chat-q" onclick="botReply('time')">How fast is the settlement?</button>
+      <button class="chat-q" onclick="botReply('qr')">What is the RuPay QR rate?</button>
+      <button class="chat-q" onclick="botReply('cat')">Category-wise rates</button>
+      <button class="chat-q" onclick="botReply('fee')">Transfer fee details</button>
+      <button class="chat-q" onclick="botReply('wa')">Contact / WhatsApp</button>
     </div>
   </div>
 
   <script>
+    const CRM_URL = 'https://script.google.com/macros/s/AKfycbzL2SgVg-eGs6sI-35i2ZfFxLsbBvKZPh3bkMYqmlNUKPDP6E5z-iz9xIiuFs9ROfkNuw/exec';
     let currentLang = 'en';
+
+    const CAT_RATES = {
+      'Travel':     { pct: 2.0, tag: 'Utility / Non-Utility', isUtil: false, rewardRate: 0.01,  desc: 'Reward Points / Miles eligible (varies by bank)' },
+      'Grocery':    { pct: 2.5, tag: 'Non-Utility',           isUtil: false, rewardRate: 0.01,  desc: 'Reward Points / Cashback eligible (varies by bank)' },
+      'E-Commerce': { pct: 3.0, tag: 'Non-Utility',           isUtil: false, rewardRate: 0.01,  desc: 'Cashback & Rewards eligible (varies by bank)' },
+      'Business':   { pct: 3.0, tag: 'Non-Utility',           isUtil: false, rewardRate: 0.008, desc: 'Rewards & easy credit flow (varies by bank)' },
+      'Education':  { pct: 2.0, tag: 'Utility',               isUtil: true,  rewardRate: 0,     desc: 'Utility MCC — limited or no card rewards' }
+    };
 
     function scrollToId(id) {
       const el = document.getElementById(id);
@@ -399,8 +624,20 @@
       });
     }
 
+    function setAmt(val) {
+      document.getElementById('calc-amt').value = val;
+      if (val <= 200000) document.getElementById('calc-range').value = val;
+      updateCalc();
+    }
+
     function syncRange() {
       document.getElementById('calc-amt').value = document.getElementById('calc-range').value;
+      updateCalc();
+    }
+
+    function onCardTypeChange() {
+      const cardType = document.getElementById('calc-type').value;
+      document.getElementById('calc-cat').disabled = (cardType === 'RuPay QR');
       updateCalc();
     }
 
@@ -408,27 +645,98 @@
       document.getElementById('calc-amt').value = '';
       document.getElementById('calc-range').value = 0;
       document.getElementById('calc-type').selectedIndex = 0;
+      document.getElementById('calc-cat').disabled = false;
+      document.getElementById('calc-cat').value = 'Grocery';
       document.getElementById('res-fee').innerText = '₹0';
       const trEl = document.getElementById('res-trfee');
       trEl.innerText = '₹0';
       trEl.className = 'res-val';
       document.getElementById('res-net').innerText = '₹0';
+      document.getElementById('res-rewards').innerText = '~₹0';
+      document.getElementById('net-cost-pill').innerText = 'Effective Net Cost: ~₹0';
     }
 
     function updateCalc() {
       const amt = Number(document.getElementById('calc-amt').value) || 0;
-      const pct = Number(document.getElementById('calc-type').value) || 1.80;
+      const cardType = document.getElementById('calc-type').value;
+      const cat = document.getElementById('calc-cat').value;
       if (amt <= 200000) document.getElementById('calc-range').value = amt;
+
+      let pct, meta, labelTitle;
+      if (cardType === 'RuPay QR') {
+        pct = 1.5;
+        meta = { tag: 'Non-Utility', isUtil: false, rewardRate: 0.01, desc: 'Common RuPay QR rate (1.50%) • Rewards vary by bank card' };
+        labelTitle = 'Est. Cashback / Rewards (RuPay QR):';
+      } else {
+        meta = CAT_RATES[cat] || CAT_RATES['Grocery'];
+        pct = meta.pct;
+        labelTitle = `Est. Cashback / Rewards (${cat} — ${pct}%):`;
+      }
 
       const serviceFee = Math.round(amt * pct / 100);
       const transferFee = (amt === 0 || amt >= 50000) ? 0 : 20;
       const netReceive = Math.max(0, amt - serviceFee - transferFee);
+      const estRewards = Math.round(amt * meta.rewardRate);
+      const effCost = Math.max(0, (serviceFee + transferFee) - estRewards);
+      const effPct = amt > 0 ? ((effCost / amt) * 100).toFixed(2) : '0.00';
 
       document.getElementById('res-fee').innerText = '₹' + serviceFee.toLocaleString('en-IN');
       const trEl = document.getElementById('res-trfee');
       trEl.innerText = (amt >= 50000) ? 'FREE (₹0)' : '₹' + transferFee;
-      trEl.className = 'res-val ' + (amt >= 50000 ? 'res-green' : '');
+      trEl.className = 'res-val ' + (amt >= 50000 ? 'green' : '');
       document.getElementById('res-net').innerText = '₹' + netReceive.toLocaleString('en-IN');
+
+      document.getElementById('rw-title').innerText = labelTitle;
+      const tagEl = document.getElementById('rw-tag');
+      tagEl.innerText = meta.tag;
+      tagEl.className = 'rw-tag' + (meta.isUtil ? ' util' : '');
+      document.getElementById('rw-desc').innerText = meta.desc;
+      document.getElementById('res-rewards').innerText = meta.isUtil ? 'Utility' : `~₹${estRewards.toLocaleString('en-IN')}`;
+      document.getElementById('net-cost-pill').innerText = `Effective Net Cost: ~₹${effCost.toLocaleString('en-IN')} (~${effPct}% approx.)`;
+
+      const catText = cardType === 'RuPay QR' ? 'Non-Utility (Common)' : `${cat} (${meta.tag})`;
+      const waMsg = `Hello IE Cards, I need cash-out for ₹${amt.toLocaleString('en-IN')} via ${cardType} (${pct}%) under ${catText}. Expected Net: ₹${netReceive.toLocaleString('en-IN')} (Transfer Fee: ${transferFee === 0 ? 'FREE' : '₹20'}).`;
+      document.getElementById('calc-wa-btn').href = `https://wa.me/919514152354?text=${encodeURIComponent(waMsg)}`;
+
+      const enqAmtEl = document.getElementById('enqAmount');
+      if (enqAmtEl && amt > 0) enqAmtEl.value = amt;
+      const enqCardEl = document.getElementById('enqCard');
+      if (enqCardEl) enqCardEl.value = cardType;
+    }
+
+    async function submitEnquiry(e) {
+      e.preventDefault();
+      const btn = document.getElementById('enqSubmitBtn');
+      const status = document.getElementById('enqStatus');
+      btn.disabled = true;
+      btn.innerText = 'Sending...';
+      status.className = 'enq-status';
+
+      const payload = {
+        name: document.getElementById('enqName').value.trim(),
+        phone: document.getElementById('enqPhone').value.trim(),
+        amount: document.getElementById('enqAmount').value.trim(),
+        cardType: document.getElementById('enqCard').value,
+        category: ''
+      };
+
+      try {
+        await fetch(CRM_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        status.className = 'enq-status enq-ok';
+        status.innerText = 'Enquiry sent! Our team will call you shortly.';
+        document.getElementById('enquiryForm').reset();
+      } catch (err) {
+        status.className = 'enq-status enq-err';
+        status.innerText = 'Could not send right now. Please tap WhatsApp.';
+      } finally {
+        btn.disabled = false;
+        btn.innerText = currentLang === 'en' ? 'Submit Enquiry' : 'என்குயரி அனுப்பவும்';
+      }
     }
 
     function toggleChat() {
@@ -438,21 +746,22 @@
 
     function botReply(type) {
       const body = document.getElementById('chat-body');
-      let ans = '';
-      if (type === 'time') ans = '⚡ Instant settlement directly to your bank account once the payment is completed.';
-      if (type === 'qr') ans = '📱 Yes! RuPay Credit Card UPI QR, GPay QR, and POS Swipe Machines are all available 24x7.';
-      if (type === 'cat') ans = '💼 We support Travel, Grocery, E-Commerce, Business, and Education card payment categories.';
-      if (type === 'fee') ans = '💰 For ₹50,000 and above, the transfer fee is FREE (₹0). Below ₹50,000, a flat ₹20 transfer fee applies.';
-      if (type === 'wa') ans = '📞 Call us at +91 9514152354 or click the green WhatsApp button for instant support.';
+      const replies = {
+        time: 'Settlement is instant directly to your bank account once confirmed.',
+        qr: 'RuPay QR is at a flat 1.50% common rate (Non-Utility) with instant settlement.',
+        cat: 'Travel (2%), Grocery (2.5%), E-Commerce (3%), Business (3%), and Education (2%).',
+        fee: '₹50,000 & above: FREE transfer fee (₹0). Below ₹50,000: flat ₹20 fee.',
+        wa: 'Call or WhatsApp us anytime at +91 9514152354.'
+      };
       const div = document.createElement('div');
       div.className = 'chat-msg';
-      div.style.background = '#dcfce7';
-      div.innerText = ans;
+      div.style.background = '#DCFCE7';
+      div.innerText = replies[type] || '';
       body.appendChild(div);
       body.scrollTop = body.scrollHeight;
     }
 
-    updateCalc();
+    onCardTypeChange();
   </script>
 </body>
 </html>
