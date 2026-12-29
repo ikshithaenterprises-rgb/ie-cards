@@ -34,7 +34,7 @@
         var(--bg);
       color: var(--text);
       line-height: 1.55;
-      padding-bottom: 76px; /* Space for mobile bottom dock */
+      padding-bottom: 82px;
     }
     @media (min-width: 768px) { body { padding-bottom: 0; } }
 
@@ -53,13 +53,19 @@
     .navbar {
       display: flex; justify-content: space-between; align-items: center;
       padding: 14px 24px; max-width: 1180px; margin: 0 auto;
-      background: rgba(255,255,255,0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      background: rgba(255,255,255,0.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(226,232,240,0.8);
       position: sticky; top: 0; z-index: 1000;
     }
-    .brand-wrap { cursor: pointer; }
-    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; color: var(--navy); line-height: 1.1; display: block; }
-    .brand-sub { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; color: var(--red); text-transform: uppercase; }
+    .brand-wrap { cursor: pointer; display: flex; align-items: center; gap: 10px; }
+    .brand-mono {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      color: #fff; font-weight: 800; font-size: 14px;
+      display: inline-flex; align-items: center; justify-content: center; letter-spacing: -0.5px;
+    }
+    .brand-title { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; color: var(--navy); line-height: 1.1; display: block; }
+    .brand-sub { font-size: 9.5px; font-weight: 700; letter-spacing: 1.2px; color: var(--red); text-transform: uppercase; display: block; margin-top: 1px; }
     .nav-links { display: flex; align-items: center; gap: 18px; }
     .nav-link { background: none; border: none; color: #475569; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: color 0.15s; }
     .nav-link:hover { color: var(--blue); }
@@ -74,37 +80,37 @@
     }
     @media (max-width: 820px) { .nav-links { display: none; } }
 
-    /* Hero Section with 3D Floating Fintech Card */
+    /* Hero Section with Floating Image */
     .hero {
-      max-width: 1120px; margin: 0 auto; padding: 48px 24px 36px;
-      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center;
+      max-width: 1120px; margin: 0 auto; padding: 44px 24px 32px;
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: center;
     }
     @media (max-width: 860px) {
-      .hero { grid-template-columns: 1fr; padding: 32px 20px 24px; gap: 28px; text-align: left; }
+      .hero { grid-template-columns: 1fr; padding: 28px 20px 20px; gap: 24px; }
     }
     .hero-eyebrow {
       display: inline-flex; align-items: center; gap: 8px;
       background: var(--surface); border: 1px solid var(--border);
       padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      color: var(--slate); margin-bottom: 18px;
+      color: var(--slate); margin-bottom: 16px;
     }
     .hero-eyebrow span.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
     .hero h1 {
-      font-size: clamp(32px, 5vw, 48px); font-weight: 800; line-height: 1.1;
-      letter-spacing: -1.2px; color: var(--navy); margin-bottom: 16px;
+      font-size: clamp(31px, 4.8vw, 46px); font-weight: 800; line-height: 1.1;
+      letter-spacing: -1.1px; color: var(--navy); margin-bottom: 14px;
     }
     .hero h1 .accent { color: var(--blue); }
-    .hero p { font-size: 16px; color: var(--muted); max-width: 500px; margin-bottom: 26px; font-weight: 400; }
-    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero p { font-size: 15.5px; color: var(--muted); max-width: 490px; margin-bottom: 24px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn-primary {
-      background: var(--blue); color: #fff; padding: 13px 24px; border-radius: 10px;
+      background: var(--blue); color: #fff; padding: 13px 22px; border-radius: 10px;
       font-size: 14.5px; font-weight: 700; text-decoration: none;
       box-shadow: 0 8px 20px rgba(29,78,216,0.22); transition: transform 0.15s;
     }
     .btn-secondary {
       background: #fff; color: var(--navy); border: 1px solid #CBD5E1;
-      padding: 13px 22px; border-radius: 10px; font-size: 14.5px; font-weight: 700;
-      text-decoration: none; transition: border-color 0.15s;
+      padding: 13px 20px; border-radius: 10px; font-size: 14.5px; font-weight: 700;
+      text-decoration: none;
     }
     .btn-wa {
       background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0;
@@ -113,46 +119,25 @@
     }
     .btn-primary:hover { transform: translateY(-2px); }
 
-    /* 3D Glassmorphic Credit Card Showcase */
-    .card-stage {
-      position: relative; height: 250px; display: flex; align-items: center; justify-content: center;
+    /* Hero Uploaded Image with Float & Soft Glow */
+    .hero-img-stage { position: relative; display: flex; align-items: center; justify-content: center; }
+    .hero-img-glow {
+      position: absolute; inset: 10px; border-radius: 24px;
+      background: radial-gradient(circle, rgba(29,78,216,0.35), rgba(56,189,248,0.18), transparent 72%);
+      filter: blur(26px); z-index: 0;
     }
-    .card-glow {
-      position: absolute; width: 280px; height: 180px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(29,78,216,0.28), rgba(220,38,38,0.16), transparent 70%);
-      filter: blur(28px);
+    .hero-img {
+      position: relative; z-index: 1; width: 100%; max-width: 480px; border-radius: 20px;
+      border: 1.5px solid rgba(59,130,246,0.35);
+      box-shadow: 0 24px 55px rgba(11,17,32,0.25);
+      animation: floatImg 5s ease-in-out infinite;
     }
-    .fintech-card-back {
-      position: absolute; width: 310px; max-width: 90%; height: 190px; border-radius: 20px;
-      background: linear-gradient(135deg, #1E293B, #0F172A);
-      border: 1px solid rgba(255,255,255,0.12);
-      transform: translate(18px, -18px) rotate(6deg);
-      box-shadow: 0 24px 48px rgba(11,17,32,0.25);
+    @keyframes floatImg {
+      0%, 100% { transform: translateY(0px) rotate(-0.5deg); }
+      50% { transform: translateY(-8px) rotate(0.5deg); }
     }
-    .fintech-card-front {
-      position: relative; width: 320px; max-width: 92%; height: 198px; border-radius: 20px;
-      padding: 22px; color: #fff;
-      background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 58%, #991B1B 100%);
-      border: 1px solid rgba(255,255,255,0.22);
-      box-shadow: 0 28px 60px rgba(11,17,32,0.32);
-      display: flex; flex-direction: column; justify-content: space-between;
-      transform: rotate(-3deg);
-      animation: floatCard 5s ease-in-out infinite;
-    }
-    @keyframes floatCard {
-      0%, 100% { transform: rotate(-3deg) translateY(0px); }
-      50% { transform: rotate(-2deg) translateY(-8px); }
-    }
-    .fc-top { display: flex; justify-content: space-between; align-items: center; }
-    .fc-brand { font-size: 13px; font-weight: 800; letter-spacing: 1px; opacity: 0.95; }
-    .fc-chip { width: 38px; height: 28px; border-radius: 6px; background: linear-gradient(135deg, #FDE047, #CA8A04); border: 1px solid rgba(255,255,255,0.35); }
-    .fc-mid { font-size: 16px; font-weight: 600; letter-spacing: 2.5px; color: rgba(255,255,255,0.88); }
-    .fc-bot { display: flex; justify-content: space-between; align-items: flex-end; }
-    .fc-meta { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7; }
-    .fc-val { font-size: 13px; font-weight: 700; }
-    .fc-badge { background: rgba(255,255,255,0.16); backdrop-filter: blur(8px); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
 
-    /* Minimal Stats Row (Bento Fintech) */
+    /* Minimal Stats Row with SVG Icons */
     .stats-row {
       max-width: 1120px; margin: 0 auto 28px; padding: 0 24px;
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
@@ -163,14 +148,22 @@
       padding: 20px 18px; transition: border-color 0.2s, box-shadow 0.2s;
     }
     .stat-card:hover { border-color: #CBD5E1; box-shadow: 0 10px 24px rgba(15,23,42,0.05); }
-    .stat-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin-bottom: 6px; }
-    .stat-val { font-size: 26px; font-weight: 800; color: var(--navy); letter-spacing: -0.5px; line-height: 1.1; }
+    .stat-ico {
+      width: 36px; height: 36px; border-radius: 10px; display: inline-flex;
+      align-items: center; justify-content: center; margin-bottom: 10px;
+    }
+    .stat-ico.blue { background: #EFF6FF; color: var(--blue); }
+    .stat-ico.red { background: #FEF2F2; color: var(--red); }
+    .stat-ico.green { background: #ECFDF5; color: var(--green); }
+    .stat-ico.navy { background: #F1F5F9; color: var(--navy); }
+    .stat-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin-bottom: 4px; }
+    .stat-val { font-size: 25px; font-weight: 800; color: var(--navy); letter-spacing: -0.5px; line-height: 1.1; }
     .stat-val.blue { color: var(--blue); }
     .stat-val.red { color: var(--red); }
     .stat-val.green { color: var(--green); }
     .stat-sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
 
-    /* Subtle Process Line */
+    /* Process Line */
     .process-wrap { max-width: 900px; margin: 0 auto 28px; padding: 0 20px; }
     .process-bar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px;
@@ -242,17 +235,43 @@
     .calc-wa { flex: 1.5; min-width: 180px; text-align: center; background: #10B981; color: #fff; padding: 13px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 700; }
     .calc-reset { flex: 0.7; min-width: 110px; background: #1E293B; color: #CBD5E1; border: 1px solid #334155; padding: 13px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; }
 
-    /* Categories & Services */
+    /* Showcase Feature Banner (2nd Image) */
+    .showcase-wrap { max-width: 1060px; margin: 0 auto 38px; padding: 0 20px; }
+    .showcase-card {
+      position: relative; border-radius: 22px; overflow: hidden;
+      border: 1px solid var(--border); box-shadow: 0 18px 40px rgba(11,17,32,0.12);
+      background: var(--navy);
+    }
+    .showcase-card img { width: 100%; height: 290px; object-fit: cover; display: block; opacity: 0.88; }
+    @media (max-width: 600px) { .showcase-card img { height: 200px; } }
+    .showcase-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(11,17,32,0.88) 0%, rgba(11,17,32,0.45) 55%, rgba(11,17,32,0.15) 100%);
+      display: flex; flex-direction: column; justify-content: center; padding: 28px 30px; color: #fff;
+    }
+    .showcase-overlay h3 { font-size: clamp(20px, 3.2vw, 28px); font-weight: 800; max-width: 460px; line-height: 1.2; margin-bottom: 8px; }
+    .showcase-overlay p { font-size: 14px; color: #CBD5E1; max-width: 420px; margin-bottom: 16px; }
+    .showcase-cta {
+      display: inline-block; width: fit-content; background: #10B981; color: #fff;
+      padding: 10px 20px; border-radius: 10px; font-size: 13.5px; font-weight: 700; text-decoration: none;
+    }
+
+    /* Categories with Minimal SVG Icons */
     .sec-head { text-align: center; max-width: 680px; margin: 0 auto 20px; padding: 0 20px; }
     .sec-head h2 { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; color: var(--navy); }
     .sec-head p { font-size: 14px; color: var(--muted); margin-top: 4px; }
     .grid-wrap { max-width: 1060px; margin: 0 auto 38px; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
     .cat-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px 16px;
-      text-align: center;
+      background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 20px 16px;
+      text-align: center; transition: transform 0.2s, border-color 0.2s;
+    }
+    .cat-card:hover { transform: translateY(-2px); border-color: #CBD5E1; }
+    .cat-ico {
+      width: 40px; height: 40px; border-radius: 10px; background: #F1F5F9; color: var(--navy);
+      display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px;
     }
     .cat-card .c-name { font-size: 15px; font-weight: 800; color: var(--navy); }
-    .cat-card .c-rate { font-size: 20px; font-weight: 800; color: var(--blue); margin: 4px 0 2px; }
+    .cat-card .c-rate { font-size: 21px; font-weight: 800; color: var(--blue); margin: 4px 0 2px; }
     .cat-card .c-type { font-size: 11.5px; font-weight: 600; color: var(--muted); }
 
     /* Enquiry Card */
@@ -293,15 +312,16 @@
     .f-box a { color: #60A5FA; text-decoration: none; font-weight: 600; }
     .f-bot { max-width: 1120px; margin: 24px auto 0; padding-top: 14px; border-top: 1px solid #1E293B; font-size: 12px; color: #64748B; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
-    /* Mobile App Bottom Sticky Dock */
+    /* Mobile App Bottom Sticky Dock with SVG Icons */
     .mobile-dock {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 1500;
-      background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border); padding: 10px 14px;
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border); padding: 8px 12px;
       display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;
     }
     .dock-btn {
-      text-align: center; padding: 10px 6px; border-radius: 10px; font-size: 12.5px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      padding: 8px 4px; border-radius: 10px; font-size: 11.5px;
       font-weight: 700; text-decoration: none; color: var(--navy); background: var(--surface);
       border: 1px solid var(--border);
     }
@@ -311,14 +331,14 @@
 
     /* Quick Help Chat */
     .chat-fab {
-      position: fixed; bottom: 80px; right: 16px; z-index: 2000;
+      position: fixed; bottom: 84px; right: 16px; z-index: 2000;
       background: var(--navy); color: #fff; border: 1px solid #334155;
       padding: 10px 16px; border-radius: 999px; font-weight: 700; font-size: 13px;
       cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
     }
     @media (min-width: 768px) { .chat-fab { bottom: 20px; right: 20px; } }
     .chat-box {
-      position: fixed; bottom: 130px; right: 16px; width: 300px; max-width: 92vw;
+      position: fixed; bottom: 134px; right: 16px; width: 300px; max-width: 92vw;
       background: #fff; border: 1px solid var(--border); border-radius: 16px;
       box-shadow: 0 20px 40px rgba(0,0,0,0.2); z-index: 2001; display: none; overflow: hidden;
     }
@@ -340,8 +360,11 @@
   <!-- Navbar -->
   <nav class="navbar">
     <div class="brand-wrap" onclick="scrollToId('sec-home')">
-      <span class="brand-title">IKSHITHA ENTERPRISES</span>
-      <span class="brand-sub">IE Cards • Cash Out & Bill Pay</span>
+      <span class="brand-mono">IE</span>
+      <div>
+        <span class="brand-title">IKSHITHA ENTERPRISES</span>
+        <span class="brand-sub">IE Cards • Cash Out & Bill Pay</span>
+      </div>
     </div>
     <div class="nav-links">
       <button class="nav-link" onclick="scrollToId('sec-calc')" data-en="Calculator" data-ta="கால்குலேட்டர்">Calculator</button>
@@ -355,7 +378,7 @@
     </div>
   </nav>
 
-  <!-- Hero with 3D Floating Fintech Card -->
+  <!-- Hero with Floating Uploaded Image -->
   <section class="hero" id="sec-home">
     <div>
       <div class="hero-eyebrow"><span class="dot"></span> <span data-en="500+ Happy Customers • Kattupakkam, Chennai" data-ta="500+ திருப்தியான வாடிக்கையாளர்கள் • காட்டுப்பாக்கம், சென்னை">500+ Happy Customers • Kattupakkam, Chennai</span></div>
@@ -368,48 +391,42 @@
       </div>
     </div>
 
-    <div class="card-stage">
-      <div class="card-glow"></div>
-      <div class="fintech-card-back"></div>
-      <div class="fintech-card-front">
-        <div class="fc-top">
-          <span class="fc-brand">IE CARDS</span>
-          <span class="fc-badge">RuPay • VISA • MC</span>
-        </div>
-        <div class="fc-chip"></div>
-        <div class="fc-mid">•••• &nbsp;•••• &nbsp;•••• &nbsp;2026</div>
-        <div class="fc-bot">
-          <div>
-            <div class="fc-meta">Settlement</div>
-            <div class="fc-val">Instant Bank Transfer</div>
-          </div>
-          <div style="text-align:right;">
-            <div class="fc-meta">Starts at</div>
-            <div class="fc-val">1.50%</div>
-          </div>
-        </div>
-      </div>
+    <div class="hero-img-stage">
+      <div class="hero-img-glow"></div>
+      <img src="hero-pos.jpg" alt="Fast & Secure Credit Card POS Payment" class="hero-img">
     </div>
   </section>
 
-  <!-- Minimal Fintech Stats Row -->
+  <!-- Minimal Fintech Stats Row with SVG Icons -->
   <section class="stats-row">
     <div class="stat-card">
+      <div class="stat-ico blue">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </div>
       <div class="stat-label" data-en="Settlement" data-ta="பணம் வரும் நேரம்">Settlement</div>
       <div class="stat-val blue">Instant</div>
       <div class="stat-sub" data-en="Direct bank transfer" data-ta="நேரடி வங்கி பரிமாற்றம்">Direct bank transfer</div>
     </div>
     <div class="stat-card">
+      <div class="stat-ico red">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      </div>
       <div class="stat-label" data-en="RuPay QR Rate" data-ta="RuPay QR கட்டணம்">RuPay QR Rate</div>
       <div class="stat-val red">1.50%</div>
       <div class="stat-sub" data-en="Flat common rate" data-ta="நிலையான கட்டணம்">Flat common rate</div>
     </div>
     <div class="stat-card">
+      <div class="stat-ico green">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      </div>
       <div class="stat-label" data-en="Transfer Fee" data-ta="டிரான்ஸ்பர் ஃபீ">Transfer Fee</div>
       <div class="stat-val green">₹0</div>
       <div class="stat-sub" data-en="On ₹50,000 & above" data-ta="₹50,000 & அதற்கு மேல்">On ₹50,000 & above</div>
     </div>
     <div class="stat-card">
+      <div class="stat-ico navy">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
       <div class="stat-label" data-en="Trusted By" data-ta="வாடிக்கையாளர்கள்">Trusted By</div>
       <div class="stat-val">500+</div>
       <div class="stat-sub" data-en="Happy customers" data-ta="திருப்தியான வாடிக்கையாளர்கள்">Happy customers</div>
@@ -500,22 +517,49 @@
     </div>
   </section>
 
-  <!-- Category Rates -->
+  <!-- Showcase Feature Banner (2nd Image) -->
+  <div class="showcase-wrap">
+    <div class="showcase-card">
+      <img src="feature-banner.jpg" alt="Secure Credit Card Payments & Instant Bank Transfer">
+      <div class="showcase-overlay">
+        <h3 data-en="Safe POS & Online Card Solutions" data-ta="பாதுகாப்பான POS & ஆன்லைன் கார்டு சேவைகள்">Safe POS & Online Card Solutions</h3>
+        <p data-en="Doorstep swipe machines, RuPay QR, and transparent receipts with instant settlement directly to your bank account." data-ta="நேரில் ஸ்வைப் மெஷின், RuPay QR மற்றும் உங்கள் வங்கி கணக்கிற்கு உடனடி பரிமாற்றம்.">Doorstep swipe machines, RuPay QR, and transparent receipts with instant settlement directly to your bank account.</p>
+        <a href="https://wa.me/919514152354?text=Hello%20IE%20Cards,%20I%20want%20to%20know%20more." target="_blank" class="showcase-cta" data-en="Chat on WhatsApp" data-ta="WhatsApp-ல் பேசவும்">Chat on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Category Rates with Minimal SVG Icons -->
   <section id="sec-rates">
     <div class="sec-head">
       <h2 data-en="Transparent Category Rates" data-ta="வெளிப்படையான கேட்டகிரி கட்டணங்கள்">Transparent Category Rates</h2>
       <p data-en="Applies to Visa, Mastercard & RuPay Card. RuPay QR is a flat 1.50% common rate." data-ta="Visa, Mastercard & RuPay கார்டுகளுக்கு. RuPay QR பொதுக் கட்டணம் 1.50%.">Applies to Visa, Mastercard & RuPay Card. RuPay QR is a flat 1.50% common rate.</p>
     </div>
     <div class="grid-wrap">
-      <div class="cat-card"><div class="c-name">Travel</div><div class="c-rate">2%</div><div class="c-type">Utility / Non-Utility</div></div>
-      <div class="cat-card"><div class="c-name">Grocery</div><div class="c-rate">2.5%</div><div class="c-type">Non-Utility • Rewards</div></div>
-      <div class="cat-card"><div class="c-name">E-Commerce</div><div class="c-rate">3%</div><div class="c-type">Non-Utility • Cashback</div></div>
-      <div class="cat-card"><div class="c-name">Business</div><div class="c-rate">3%</div><div class="c-type">Non-Utility • Easy Flow</div></div>
-      <div class="cat-card"><div class="c-name">Education</div><div class="c-rate">2%</div><div class="c-type">Utility MCC</div></div>
+      <div class="cat-card">
+        <div class="cat-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.2-1.1.7l-1.2 3.1 6.3 3.6-2.5 2.5-2.7-.5-1.1 1.1 3.2 2 2 3.2 1.1-1.1-.5-2.7 2.5-2.5 3.6 6.3 3.1-1.2c.5-.2.8-.6.7-1.1z"/></svg></div>
+        <div class="c-name">Travel</div><div class="c-rate">2%</div><div class="c-type">Utility / Non-Utility</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
+        <div class="c-name">Grocery</div><div class="c-rate">2.5%</div><div class="c-type">Non-Utility • Rewards</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></div>
+        <div class="c-name">E-Commerce</div><div class="c-rate">3%</div><div class="c-type">Non-Utility • Cashback</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+        <div class="c-name">Business</div><div class="c-rate">3%</div><div class="c-type">Non-Utility • Easy Flow</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+        <div class="c-name">Education</div><div class="c-rate">2%</div><div class="c-type">Utility MCC</div>
+      </div>
     </div>
   </section>
 
-  <!-- Simplified Enquiry Form (No Category) -->
+  <!-- Simplified Enquiry Form -->
   <section class="enq-wrap" id="sec-enquiry">
     <div class="trust-bar">
       <span data-en="✓ No OTP / CVV Sharing" data-ta="✓ OTP / CVV பகிரத் தேவையில்லை">✓ No OTP / CVV Sharing</span>
@@ -575,11 +619,20 @@
     </div>
   </footer>
 
-  <!-- Mobile App Bottom Sticky Dock -->
+  <!-- Mobile App Bottom Sticky Dock with SVG Icons -->
   <div class="mobile-dock">
-    <a href="tel:+919514152354" class="dock-btn call">Call</a>
-    <a href="https://wa.me/919514152354?text=Hello%20IE%20Cards,%20I%20need%20instant%20cash." target="_blank" class="dock-btn wa">WhatsApp</a>
-    <a href="#sec-calc" class="dock-btn">Calculator</a>
+    <a href="tel:+919514152354" class="dock-btn call">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Call
+    </a>
+    <a href="https://wa.me/919514152354?text=Hello%20IE%20Cards,%20I%20need%20instant%20cash." target="_blank" class="dock-btn wa">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      WhatsApp
+    </a>
+    <a href="#sec-calc" class="dock-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+      Calculator
+    </a>
   </div>
 
   <!-- Quick Help Chat -->
