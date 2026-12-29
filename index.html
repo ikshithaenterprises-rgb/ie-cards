@@ -58,11 +58,10 @@
       position: sticky; top: 0; z-index: 1000;
     }
     .brand-wrap { cursor: pointer; display: flex; align-items: center; gap: 10px; }
-    .brand-mono {
-      width: 36px; height: 36px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--navy), var(--blue));
-      color: #fff; font-weight: 800; font-size: 14px;
-      display: inline-flex; align-items: center; justify-content: center; letter-spacing: -0.5px;
+      .brand-logo {
+      width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+      border: 1.5px solid rgba(29,78,216,0.25);
+      box-shadow: 0 2px 8px rgba(11,17,32,0.12);
     }
     .brand-title { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; color: var(--navy); line-height: 1.1; display: block; }
     .brand-sub { font-size: 9.5px; font-weight: 700; letter-spacing: 1.2px; color: var(--red); text-transform: uppercase; display: block; margin-top: 1px; }
@@ -372,7 +371,7 @@
   <!-- Navbar -->
   <nav class="navbar">
     <div class="brand-wrap" onclick="scrollToId('sec-home')">
-      <span class="brand-mono">IE</span>
+           <img src="logo.png" alt="IKSHITHA ENTERPRISES Logo" class="brand-logo">
       <div>
         <span class="brand-title">IKSHITHA ENTERPRISES</span>
         <span class="brand-sub">IE Cards • Cash Out & Bill Pay</span>
