@@ -597,6 +597,82 @@
       border: 1px solid rgba(255,255,255,0.28);
     }
 
+
+
+    /* Highlighted Refer & Earn Nav Button */
+    .nav-link.nav-ref {
+      background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+      border-color: #34D399;
+      color: #FFFFFF;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+      animation: refPulse 2.4s infinite;
+    }
+    .nav-link.nav-ref:hover {
+      background: linear-gradient(135deg, #047857 0%, #059669 100%);
+      border-color: #6EE7B7;
+      color: #FFFFFF;
+    }
+    @keyframes refPulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    /* Fintech Tier Cards */
+    .ref-tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 600px) { .ref-tiers { grid-template-columns: 1fr; } }
+    .ref-tier {
+      position: relative; overflow: hidden;
+      background: rgba(255,255,255,0.06);
+      border: 1.5px solid rgba(255,255,255,0.14);
+      border-radius: 16px; padding: 18px 14px; text-align: center;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .ref-tier:hover { transform: translateY(-5px); border-color: #34D399; }
+    .ref-tier.vip {
+      background: linear-gradient(145deg, rgba(16,185,129,0.22), rgba(234,179,8,0.16));
+      border-color: rgba(250,204,21,0.55);
+    }
+    .rt-badge {
+      display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 0.5px;
+      text-transform: uppercase; padding: 3px 9px; border-radius: 999px;
+      background: rgba(59,130,246,0.25); color: #BFDBFE; margin-bottom: 8px;
+    }
+    .ref-tier.vip .rt-badge { background: rgba(250,204,21,0.25); color: #FDE047; }
+    .rt-count { font-size: 13px; font-weight: 700; color: #E2E8F0; }
+    .rt-amt { font-size: 28px; font-weight: 800; color: #34D399; line-height: 1.15; margin: 6px 0 4px; }
+    .ref-tier.vip .rt-amt { color: #FDE047; }
+    .rt-sub { font-size: 11px; color: #CBD5E1; font-weight: 600; }
+    .rt-bonus {
+      display: inline-block; margin-top: 8px; font-size: 10.5px; font-weight: 700;
+      color: #6EE7B7; background: rgba(16,185,129,0.18); padding: 3px 8px; border-radius: 999px;
+    }
+
+    /* Referral Win-Win Section */
+    .ref-wrap { max-width: 1080px; margin: 0 auto 42px; padding: 0 20px; }
+    .ref-card {
+      background: linear-gradient(145deg, #0B1120 0%, #111B33 100%);
+      color: #fff; border-radius: 24px; padding: 30px 24px;
+      border: 1.5px solid rgba(52,211,153,0.4);
+      box-shadow: 0 20px 45px rgba(11,17,32,0.18);
+    }
+    .ref-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; align-items: start; margin-top: 20px; }
+    @media (max-width: 820px) { .ref-grid { grid-template-columns: 1fr; } }
+    .ref-table { width: 100%; border-collapse: collapse; background: rgba(255,255,255,0.05); border-radius: 14px; overflow: hidden; font-size: 13.5px; }
+    .ref-table th, .ref-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .ref-table th { background: rgba(29,78,216,0.3); color: #BFDBFE; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .ref-table tr:last-child td { border-bottom: none; }
+    .ref-amt { color: #34D399; font-weight: 800; font-size: 15px; }
+    .ref-gen-box { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16); border-radius: 16px; padding: 18px; }
+    .ref-gen-box h3 { font-size: 16px; font-weight: 800; color: #FDE047; margin-bottom: 6px; }
+    .ref-gen-box p { font-size: 12.5px; color: #CBD5E1; margin-bottom: 12px; }
+    .ref-input { width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid #334155; background: #1E293B; color: #fff; font-size: 14px; font-weight: 700; outline: none; margin-bottom: 10px; }
+    .ref-btn { width: 100%; background: #059669; color: #fff; border: none; padding: 11px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .ref-btn:hover { background: #10B981; }
+    .ref-terms { margin-top: 14px; font-size: 11.5px; color: #CBD5E1; line-height: 1.5; }
+    .ref-out { margin-top: 10px; padding: 10px; border-radius: 10px; background: rgba(16,185,129,0.16); border: 1px solid rgba(52,211,153,0.4); font-size: 12px; display: none; word-break: break-all; }
+    .ref-out a { color: #FDE047; font-weight: 800; text-decoration: none; display: inline-block; margin-top: 6px; }
+
     .enq-wrap { max-width: 820px; margin: 0 auto 40px; padding: 0 20px; }
     .trust-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; font-size: 12.5px; font-weight: 700; color: #065F46; margin-bottom: 14px; }
     .enq-card { background: #FFFFFF; border: 1px solid var(--border); box-shadow: 0 10px 28px rgba(15,23,42,0.05); border-radius: 20px; padding: 28px 24px; }
@@ -696,6 +772,7 @@
     <div class="nav-links">
       <button class="nav-link" onclick="scrollToId('sec-calc')" data-en="Calculator" data-ta="கால்குலேட்டர்">Calculator</button>
       <button class="nav-link" onclick="scrollToId('sec-rates')" data-en="Rates" data-ta="கட்டணங்கள்">Rates</button>
+      <button class="nav-link nav-ref" onclick="scrollToId('sec-referral')" data-en="🎁 Refer & Earn" data-ta="🎁 ரெஃபர் & ஏர்ன்">🎁 Refer & Earn</button>
       <button class="nav-link" onclick="scrollToId('sec-enquiry')" data-en="Enquiry" data-ta="என்குயரி">Enquiry</button>
       <button class="nav-link" onclick="scrollToId('sec-faq')" data-en="FAQ" data-ta="கேள்விகள்">FAQ</button>
       <button class="nav-link" onclick="scrollToId('sec-contact')" data-en="Contact" data-ta="தொடர்புக்கு">Contact</button>
@@ -995,6 +1072,56 @@
       </div>
     </section>
 
+    <!-- Win-Win Referral Rewards Section -->
+    <section class="ref-wrap reveal" id="sec-referral">
+      <div class="ref-card">
+        <div style="text-align:center;">
+          <span class="fee-pill" style="margin-bottom:8px;" data-en="WIN-WIN REFERRAL PROGRAM" data-ta="இருவருக்கும் லாபம் — ரெஃபரல் சலுகை">WIN-WIN REFERRAL PROGRAM</span>
+          <h2 style="font-size:25px;font-weight:800;" data-en="Refer a Friend & Both Earn!" data-ta="நண்பரை அறிமுகப்படுத்துங்கள் — இருவருக்கும் கேஷ்பேக்!">Refer a Friend & Both Earn!</h2>
+          <p style="font-size:13.5px;color:#CBD5E1;margin-top:4px;" data-en="Your friend gets ₹50 Welcome Discount + FREE Transfer Fee on ₹50,000+ swipe. You earn instant UPI cashback!" data-ta="உங்கள் நண்பருக்கு ₹50 முதல் தள்ளுபடி + ₹50,000+ ஸ்வைப்பில் ₹0 டிரான்ஸ்பர் ஃபீ! உங்களுக்கு நேரடி UPI கேஷ்பேக்!">Your friend gets ₹50 Welcome Discount + FREE Transfer Fee on ₹50,000+ swipe. You earn instant UPI cashback!</p>
+        </div>
+        <div class="ref-grid">
+          <div>
+            <div class="ref-tiers">
+              <div class="ref-tier">
+                <span class="rt-badge">Starter</span>
+                <div class="rt-count">1 – 4 Friends</div>
+                <div class="rt-amt">₹120</div>
+                <div class="rt-sub">Per referral via UPI</div>
+                <span class="rt-bonus">Friend: ₹50 Off + ₹0 Fee</span>
+              </div>
+              <div class="ref-tier">
+                <span class="rt-badge">Pro Tier</span>
+                <div class="rt-count">5 – 9 Friends</div>
+                <div class="rt-amt">₹150</div>
+                <div class="rt-sub">Per referral via UPI</div>
+                <span class="rt-bonus">Friend: ₹50 Off + ₹0 Fee</span>
+              </div>
+              <div class="ref-tier vip">
+                <span class="rt-badge">★ VIP Bonus</span>
+                <div class="rt-count">10+ Friends</div>
+                <div class="rt-amt">₹200</div>
+                <div class="rt-sub">Per referral via UPI</div>
+                <span class="rt-bonus">Friend: ₹50 Off + ₹0 Fee</span>
+              </div>
+            </div>
+            <div class="ref-terms">
+              * Valid only for <strong>new first-time customers</strong> completing a <strong>₹50,000+</strong> swipe.<br>
+              * Self-referrals, duplicate mobile numbers, or repeat cards are <strong>not eligible</strong>.<br>
+              * Cashback paid via UPI within 24 hrs after manual KYC & transaction verification.
+            </div>
+          </div>
+          <div class="ref-gen-box">
+            <h3 data-en="Create Your Referral Link" data-ta="உங்கள் ரெஃபரல் லிங்கை உருவாக்குங்கள்">Create Your Referral Link</h3>
+            <p data-en="Enter your 10-digit mobile number to generate your personal shareable link." data-ta="உங்கள் 10-இலக்க மொபைல் எண்ணைப் போட்டு லிங்கை உருவாக்கி WhatsApp-ல் பகிரவும்.">Enter your 10-digit mobile number to generate your personal shareable link.</p>
+            <input type="tel" id="refMyPhone" class="ref-input" maxlength="10" placeholder="Your 10-digit Mobile No">
+            <button type="button" class="ref-btn" onclick="generateRefLink()" data-en="Get My Referral Link" data-ta="ரெஃபரல் லிங்க் பெறுக">Get My Referral Link</button>
+            <div id="refOutput" class="ref-out"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Enquiry Form -->
     <section class="enq-wrap reveal" id="sec-enquiry">
       <div class="trust-bar">
@@ -1026,6 +1153,10 @@
                 <option value="RuPay Card">RuPay Card</option>
                 <option value="RuPay QR">RuPay QR</option>
               </select>
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <label for="enqRef" class="enq-label" data-en="Referred By (Mobile No / Name — Optional)" data-ta="அறிமுகப்படுத்தியவர் எண் / பெயர் (விருப்பமானது)">Referred By (Mobile No / Name — Optional)</label>
+              <input type="text" id="enqRef" class="enq-input" placeholder="e.g. 9840xxxxxx (Leave blank if direct)">
             </div>
           </div>
           <button type="submit" id="enqSubmitBtn" class="enq-btn" data-en="Submit Enquiry" data-ta="என்குயரி அனுப்பவும்">Submit Enquiry</button>
@@ -1300,7 +1431,9 @@
       document.getElementById('net-cost-pill').innerText = `Effective Net Cost: ~₹${effCost.toLocaleString('en-IN')} (~${effPct}% approx.)`;
 
       const catText = cardType === 'RuPay QR' ? 'Non-Utility (1.50%)' : `${cat} (${meta.tag})`;
-      const waMsg = `Hello IE Cards, I need cash-out for ₹${amt.toLocaleString('en-IN')} via ${cardType} (${pct}%) under ${catText}. Expected Net: ₹${netReceive.toLocaleString('en-IN')} (Transfer Fee: ${transferFee === 0 ? 'FREE' : '₹20'}).`;
+      const activeRef = getActiveRef();
+      const refTag = activeRef ? ` (Ref: ${activeRef})` : '';
+      const waMsg = `Hello IE Cards, I need cash-out for ₹${amt.toLocaleString('en-IN')} via ${cardType} (${pct}%) under ${catText}. Expected Net: ₹${netReceive.toLocaleString('en-IN')} (Transfer Fee: ${transferFee === 0 ? 'FREE' : '₹20'}).${refTag}`;
       document.getElementById('calc-wa-btn').href = `https://wa.me/919514152354?text=${encodeURIComponent(waMsg)}`;
 
       const enqAmtEl = document.getElementById('enqAmount');
@@ -1322,7 +1455,7 @@
         phone: document.getElementById('enqPhone').value.trim(),
         amount: document.getElementById('enqAmount').value.trim(),
         cardType: document.getElementById('enqCard').value,
-        category: document.getElementById('calc-cat').value || ''
+        category: (document.getElementById('calc-cat').value || '') + (document.getElementById('enqRef').value.trim() ? ' | Ref: ' + document.getElementById('enqRef').value.trim() : '')
       };
 
       try {
@@ -1468,6 +1601,46 @@
     } else {
       revealEls.forEach(el => el.classList.add('active'));
     }
+
+
+    function generateRefLink() {
+      const phone = document.getElementById('refMyPhone').value.trim();
+      const out = document.getElementById('refOutput');
+      if (!/^[0-9]{10}$/.test(phone)) {
+        showToast('Enter a valid 10-digit mobile number.', true);
+        return;
+      }
+      const url = `https://ikshithaenterprises-rgb.github.io/ie-cards/?ref=${phone}`;
+      const waMsg = `Need instant cash against credit card? Use IE Cards (Low charges, ₹50 Off + ₹0 Transfer Fee on ₹50,000+ swipe, safe online link from home): ${url}`;
+      out.style.display = 'block';
+      out.innerHTML = `<div style="color:#E2E8F0;">Your link: <strong>${url}</strong></div><a href="https://wa.me/?text=${encodeURIComponent(waMsg)}" target="_blank">Share on WhatsApp →</a>`;
+    }
+
+    function getActiveRef() {
+      const params = new URLSearchParams(window.location.search);
+      const urlRef = params.get('ref');
+      if (urlRef && /^[0-9]{10}$/.test(urlRef.trim())) {
+        sessionStorage.setItem('ie_ref', urlRef.trim());
+        return urlRef.trim();
+      }
+      return sessionStorage.getItem('ie_ref') || '';
+    }
+
+    function applyRefEverywhere() {
+      const ref = getActiveRef();
+      if (!ref) return;
+      const refInput = document.getElementById('enqRef');
+      if (refInput && !refInput.value) refInput.value = ref;
+      document.querySelectorAll('a[href*="wa.me/919514152354"]').forEach(a => {
+        if (a.id === 'calc-wa-btn') return;
+        const base = a.getAttribute('href');
+        if (!base.includes('Ref%3A') && !base.includes('Ref:')) {
+          a.setAttribute('href', base + encodeURIComponent(` (Ref: ${ref})`));
+        }
+      });
+    }
+
+    applyRefEverywhere();
 
     updateSliderTrack();
     onCardTypeChange();
