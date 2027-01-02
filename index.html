@@ -597,8 +597,6 @@
       border: 1px solid rgba(255,255,255,0.28);
     }
 
-
-
     /* Highlighted Refer & Earn Nav Button */
     .nav-link.nav-ref {
       background: linear-gradient(135deg, #059669 0%, #10B981 100%);
@@ -658,11 +656,6 @@
     }
     .ref-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; align-items: start; margin-top: 20px; }
     @media (max-width: 820px) { .ref-grid { grid-template-columns: 1fr; } }
-    .ref-table { width: 100%; border-collapse: collapse; background: rgba(255,255,255,0.05); border-radius: 14px; overflow: hidden; font-size: 13.5px; }
-    .ref-table th, .ref-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
-    .ref-table th { background: rgba(29,78,216,0.3); color: #BFDBFE; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.5px; }
-    .ref-table tr:last-child td { border-bottom: none; }
-    .ref-amt { color: #34D399; font-weight: 800; font-size: 15px; }
     .ref-gen-box { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16); border-radius: 16px; padding: 18px; }
     .ref-gen-box h3 { font-size: 16px; font-weight: 800; color: #FDE047; margin-bottom: 6px; }
     .ref-gen-box p { font-size: 12.5px; color: #CBD5E1; margin-bottom: 12px; }
@@ -687,9 +680,10 @@
       outline: none; transition: border-color 0.2s, box-shadow 0.2s;
     }
     .enq-input:focus, .enq-select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(29,78,216,0.12); }
+    .enq-note { font-size: 11px; color: #64748B; margin-top: 5px; font-weight: 600; }
     .enq-btn { width: 100%; margin-top: 16px; background: var(--navy); color: #fff; border: none; padding: 14px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; transition: background 0.2s, transform 0.15s; }
     .enq-btn:hover { background: var(--blue); transform: translateY(-1px); }
-    .enq-status { margin-top: 12px; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: 700; text-align: center; display: none; }
+    .enq-status { margin-top: 12px; padding: 12px; border-radius: 8px; font-size: 13px; font-weight: 700; text-align: center; display: none; }
     .enq-ok { background: #DCFCE7; color: #166534; display: block; }
     .enq-err { background: #FEE2E2; color: #991B1B; display: block; }
 
@@ -1155,8 +1149,9 @@
               </select>
             </div>
             <div style="grid-column: 1 / -1;">
-              <label for="enqRef" class="enq-label" data-en="Referred By (Mobile No / Name — Optional)" data-ta="அறிமுகப்படுத்தியவர் எண் / பெயர் (விருப்பமானது)">Referred By (Mobile No / Name — Optional)</label>
+              <label for="enqRef" class="enq-label" data-en="Referred By (10-digit Mobile No — Optional)" data-ta="அறிமுகப்படுத்தியவர் 10-இலக்க மொபைல் எண் (விருப்பமானது)">Referred By (10-digit Mobile No — Optional)</label>
               <input type="text" id="enqRef" class="enq-input" placeholder="e.g. 9840xxxxxx (Leave blank if direct)">
+              <div class="enq-note" data-en="*Referral bonus is valid for first-time new customers only (unique mobile number & card)." data-ta="*ரெஃபரல் சலுகை புதிய வாடிக்கையாளர்களுக்கு மட்டுமே பொருந்தும் (புதிய மொபைல் எண் & கார்டு).">*Referral bonus is valid for first-time new customers only (unique mobile number & card).</div>
             </div>
           </div>
           <button type="submit" id="enqSubmitBtn" class="enq-btn" data-en="Submit Enquiry" data-ta="என்குயரி அனுப்பவும்">Submit Enquiry</button>
@@ -1352,7 +1347,6 @@
       catEl.value = catName;
       updateCalc();
       scrollToId('sec-calc');
-      const pct = CAT_RATES[catName] ? CAT_RATES[catName].pct : 2.5;
     }
 
     function syncRange() {
@@ -1450,12 +1444,23 @@
       btn.innerText = 'Sending...';
       status.className = 'enq-status';
 
+      const customerName = document.getElementById('enqName').value.trim();
+      const customerPhone = document.getElementById('enqPhone').value.trim();
+      const amount = document.getElementById('enqAmount').value.trim();
+      const cardType = document.getElementById('enqCard').value;
+      const rawCat = document.getElementById('calc-cat').value || 'Enquiry';
+      const rawRef = document.getElementById('enqRef').value.trim() || getActiveRef();
+      const refPhoneClean = String(rawRef || '').replace(/\D/g, '').slice(-10);
+      const refToken = refPhoneClean ? `IE-REF-${Math.floor(1000 + Math.random() * 9000)}` : `IE-ENQ-${Math.floor(1000 + Math.random() * 9000)}`;
+
       const payload = {
-        name: document.getElementById('enqName').value.trim(),
-        phone: document.getElementById('enqPhone').value.trim(),
-        amount: document.getElementById('enqAmount').value.trim(),
-        cardType: document.getElementById('enqCard').value,
-        category: (document.getElementById('calc-cat').value || '') + (document.getElementById('enqRef').value.trim() ? ' | Ref: ' + document.getElementById('enqRef').value.trim() : '')
+        name: customerName,
+        phone: customerPhone,
+        amount: amount,
+        cardType: cardType,
+        category: refPhoneClean ? `${rawCat} | Ref: ${refPhoneClean} | Token: ${refToken}` : `${rawCat} | Token: ${refToken}`,
+        refPhone: refPhoneClean,
+        refToken: refToken
       };
 
       try {
@@ -1466,8 +1471,8 @@
           body: JSON.stringify(payload)
         });
         status.className = 'enq-status enq-ok';
-        status.innerText = 'Enquiry sent! Our team will call you shortly.';
-        showToast('✓ Enquiry sent! We will call you soon.');
+        status.innerHTML = `Enquiry sent! Your Token: <strong>${refToken}</strong><br>Share this token on WhatsApp if needed — our team will call you shortly.`;
+        showToast(`✓ Sent! Token: ${refToken}`);
         document.getElementById('enquiryForm').reset();
       } catch (err) {
         status.className = 'enq-status enq-err';
@@ -1539,12 +1544,16 @@
       btn.innerText = 'Sending...';
       status.innerText = '';
 
+      const activeRef = getActiveRef();
+      const refToken = activeRef ? `IE-REF-${Math.floor(1000 + Math.random() * 9000)}` : `IE-CHAT-${Math.floor(1000 + Math.random() * 9000)}`;
       const payload = {
         name: name,
         phone: phone,
         amount: 'Chatbot Enquiry',
         cardType: 'Quick Help Chat',
-        category: lastChatTopic
+        category: activeRef ? `${lastChatTopic} | Ref: ${activeRef} | Token: ${refToken}` : `${lastChatTopic} | Token: ${refToken}`,
+        refPhone: activeRef || '',
+        refToken: refToken
       };
 
       try {
@@ -1555,7 +1564,7 @@
           body: JSON.stringify(payload)
         });
         status.style.color = '#059669';
-        status.innerText = '✓ Received! We will call you soon.';
+        status.innerText = `✓ Received! Token: ${refToken}`;
         showToast('✓ Callback request sent!');
         document.getElementById('chatLeadName').value = '';
         document.getElementById('chatLeadPhone').value = '';
@@ -1602,7 +1611,6 @@
       revealEls.forEach(el => el.classList.add('active'));
     }
 
-
     function generateRefLink() {
       const phone = document.getElementById('refMyPhone').value.trim();
       const out = document.getElementById('refOutput');
@@ -1641,7 +1649,6 @@
     }
 
     applyRefEverywhere();
-
     updateSliderTrack();
     onCardTypeChange();
   </script>
